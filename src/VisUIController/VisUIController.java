@@ -10,6 +10,7 @@ import Model.Selector;
 import Model.Utils;
 import Panel.OptionsPanel;
 import Panel.WidgetCreatorPanel;
+import Panel.side_bar.SideBar;
 import Serial.SerialPorts;
 import VisUIController.VTab.VTab;
 import javafx.animation.AnimationTimer;
@@ -35,6 +36,7 @@ import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.StackPane;
@@ -47,24 +49,14 @@ public class VisUIController {
     private VBox TabVBox;
 
     @FXML
-    private ImageView homeButton;
-    @FXML
-    private ImageView addButton;
-    @FXML
-    private ImageView moveButton;
-    @FXML
-    private ImageView widgetOptionButton;
-    @FXML
-    private ImageView deleteButton;
-    @FXML
-    private ImageView loadButton;
-    @FXML
-    private ImageView saveButton;
-    @FXML
-    private ImageView generalOptionButton;
+    private HBox MainHBox;
+
 
     @FXML
     private Label timerText;
+
+
+    public SideBar sideBar;
     
 
     public StackPane stack;
@@ -84,10 +76,15 @@ public class VisUIController {
         Selector.setSelectorPane(selectorPane);
 
 
+        //create sideBar
+        sideBar = new SideBar();
+        MainHBox.getChildren().add( sideBar );
+
+
         //create stackpane
         stack = new StackPane();
         stack.setAlignment(Pos.TOP_LEFT);
-        TabVBox.getChildren().add( stack );
+        MainHBox.getChildren().add( stack );
 
         //create tabpane
         WidgetPane = new TabPane();
@@ -141,7 +138,7 @@ public class VisUIController {
 
         
 
-
+/*
         homeButton.addEventHandler(MouseEvent.MOUSE_CLICKED, new EventHandler<MouseEvent>() {
             @Override
             public void handle(MouseEvent event) {
@@ -205,6 +202,7 @@ public class VisUIController {
                 event.consume();
             }
         });
+        */
 
     }
 

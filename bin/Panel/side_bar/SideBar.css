@@ -1,0 +1,11 @@
+.sidebarMainVBox{
+    -fx-background-color: #ff0000;
+}
+
+.sidebarVBox{
+    -fx-background-color: #0000ff;
+}
+
+VBox{
+    -fx-background-color: #00ff00;
+}

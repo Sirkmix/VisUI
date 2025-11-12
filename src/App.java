@@ -40,6 +40,11 @@ public class App extends Application {
 
 
 /*
+// ui
+https://github.com/AnkeshGG/VitalsSystemMonitor/tree/master
+https://www.youtube.com/watch?v=0fUbJDvkzBY&list=PLyt2v1LVXYS3d_9Lm8cxXOY8D71GUn9Gm
+
+
 TO DO LIST
 
 dans chart mettre sous classe lineChart et areaChart

@@ -2,210 +2,40 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.effect.ColorAdjust?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" stylesheets="@VisUI.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
-   <children>
-      <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="1080.0" prefWidth="1920.0" stylesheets="@VisUI.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-         <children>
-            <VBox fx:id="MainColumn" maxWidth="100.0" minWidth="100.0" prefWidth="100.0" stylesheets="@VisUI.css" HBox.hgrow="ALWAYS">
-               <children>
-                  <HBox fx:id="VisUITitleHBox" prefHeight="80.0" prefWidth="200.0">
-                     <children>
-                        <Label accessibleText="h" prefHeight="80.0" text="Vis" textFill="#868686">
-                           <padding>
-                              <Insets left="10.0" />
-                           </padding>
-                           <font>
-                              <Font name="Tahoma" size="36.0" />
-                           </font>
+<AnchorPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" prefWidth="1920.0" prefHeight="1080.0" stylesheets="@VisUI.css">
+    <children>
+        <!-- Barre fixe en haut -->
+        <HBox fx:id="ButtonMainLine" prefHeight="100.0" prefWidth="1920.0" minHeight="100.0"
+              AnchorPane.topAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0"
+              stylesheets="@VisUI.css">
+            <children>
+                <VBox alignment="CENTER" prefHeight="100.0" prefWidth="150.0">
+                    <children>
+                        <Label text="Time" textFill="#808080">
+                            <font>
+                                <Font size="18.0"/>
+                            </font>
                         </Label>
-                        <Label prefHeight="80.0" text="UI" textFill="#ff5e2d">
-                           <font>
-                              <Font name="Trebuchet MS Bold" size="36.0" />
-                           </font>
+                        <Label fx:id="timerText" text="00:00:00" textFill="#c3c3c3">
+                            <font>
+                                <Font name="System Bold" size="24.0"/>
+                            </font>
                         </Label>
-                     </children>
-                     <opaqueInsets>
-                        <Insets />
-                     </opaqueInsets>
-                     <VBox.margin>
-                        <Insets top="20.0" />
-                     </VBox.margin>
-                  </HBox>
-                  <ScrollPane fx:id="ButtonBarScrollPane" hbarPolicy="NEVER" maxWidth="100.0" minWidth="100.0" prefWidth="100.0">
-                    <content>
-                      <AnchorPane fx:id="ButtonBarAnchorPane" maxWidth="100.0" minHeight="100.0" minWidth="100.0" prefWidth="100.0">
-                           <children>
-                              <VBox fx:id="ButtonColumn" maxHeight="1.7976931348623157E308" maxWidth="100.0" minWidth="100.0" prefWidth="100.0">
-                                 <children>
-                                    <Pane fx:id="buttonPane" maxHeight="100.0" maxWidth="100.0" minHeight="100.0" minWidth="100.0" prefHeight="100.0" prefWidth="100.0" scaleX="0.5" scaleY="0.5">
-                                       <children>
-                                          <ImageView fx:id="homeButton" fitHeight="100.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
-                                             <image>
-                                                <Image url="@..\assets/images/home_icon.png" />
-                                             </image>
-                                             <effect>
-                                                <ColorAdjust brightness="0.22" />
-                                             </effect>
-                                          </ImageView>
-                                       </children>
-                                       <VBox.margin>
-                                          <Insets />
-                                       </VBox.margin>
-                                    </Pane>
-                                    <Pane fx:id="buttonPane" maxHeight="100.0" maxWidth="100.0" minHeight="100.0" minWidth="100.0" prefHeight="100.0" prefWidth="100.0" scaleX="0.5" scaleY="0.5">
-                                       <children>
-                                          <ImageView fx:id="addButton" fitHeight="100.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" scaleX="1.3" scaleY="1.3">
-                                             <image>
-                                                <Image url="@..\assets/images/add_icon.png" />
-                                             </image>
-                                             <effect>
-                                                <ColorAdjust brightness="0.22" />
-                                             </effect>
-                                          </ImageView>
-                                       </children>
-                                       <VBox.margin>
-                                          <Insets top="50.0" />
-                                       </VBox.margin>
-                                    </Pane>
-                                    <Pane fx:id="buttonPane" maxHeight="100.0" maxWidth="100.0" minHeight="100.0" minWidth="100.0" prefHeight="100.0" prefWidth="100.0" scaleX="0.5" scaleY="0.5">
-                                       <children>
-                                          <ImageView fx:id="moveButton" fitHeight="100.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" scaleX="1.3" scaleY="1.3">
-                                             <image>
-                                                <Image url="@..\assets/images/move_icon.png" />
-                                             </image>
-                                             <effect>
-                                                <ColorAdjust brightness="0.22" />
-                                             </effect>
-                                          </ImageView>
-                                       </children>
-                                       <VBox.margin>
-                                          <Insets top="-30.0" />
-                                       </VBox.margin>
-                                    </Pane>
-                                    <Pane fx:id="buttonPane" maxHeight="100.0" maxWidth="100.0" minHeight="100.0" minWidth="100.0" prefHeight="100.0" prefWidth="100.0" scaleX="0.5" scaleY="0.5">
-                                       <children>
-                                          <ImageView fx:id="widgetOptionButton" fitHeight="100.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
-                                             <image>
-                                                <Image url="@..\assets/images/widget_option_icon.png" />
-                                             </image>
-                                             <effect>
-                                                <ColorAdjust brightness="0.22" />
-                                             </effect>
-                                          </ImageView>
-                                       </children>
-                                       <VBox.margin>
-                                          <Insets top="-30.0" />
-                                       </VBox.margin>
-                                    </Pane>
-                                    <Pane fx:id="buttonPane" maxHeight="100.0" maxWidth="100.0" minHeight="100.0" minWidth="100.0" prefHeight="100.0" prefWidth="100.0" scaleX="0.5" scaleY="0.5">
-                                       <children>
-                                          <ImageView fx:id="deleteButton" fitHeight="100.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
-                                             <image>
-                                                <Image url="@..\assets/images/delete_icon.png" />
-                                             </image>
-                                             <effect>
-                                                <ColorAdjust brightness="0.22" />
-                                             </effect>
-                                          </ImageView>
-                                       </children>
-                                       <VBox.margin>
-                                          <Insets top="-30.0" />
-                                       </VBox.margin>
-                                    </Pane>
-                                    <Pane fx:id="buttonPane" maxHeight="100.0" maxWidth="100.0" minHeight="100.0" minWidth="100.0" prefHeight="100.0" prefWidth="100.0" scaleX="0.5" scaleY="0.5">
-                                       <children>
-                                          <ImageView fx:id="loadButton" fitHeight="100.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" scaleX="0.9" scaleY="0.9">
-                                             <image>
-                                                <Image url="@..\assets/images/load_icon.png" />
-                                             </image>
-                                             <effect>
-                                                <ColorAdjust brightness="0.23" />
-                                             </effect>
-                                          </ImageView>
-                                       </children>
-                                       <VBox.margin>
-                                          <Insets top="50.0" />
-                                       </VBox.margin>
-                                    </Pane>
-                                    <Pane fx:id="buttonPane" maxHeight="100.0" maxWidth="100.0" minHeight="100.0" minWidth="100.0" prefHeight="100.0" prefWidth="100.0" scaleX="0.5" scaleY="0.5">
-                                       <children>
-                                          <ImageView fx:id="saveButton" fitHeight="100.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
-                                             <image>
-                                                <Image url="@..\assets/images/save_icon.png" />
-                                             </image>
-                                             <effect>
-                                                <ColorAdjust brightness="0.23" />
-                                             </effect>
-                                          </ImageView>
-                                       </children>
-                                       <VBox.margin>
-                                          <Insets top="-30.0" />
-                                       </VBox.margin>
-                                    </Pane>
-                                    <Pane fx:id="buttonPane" maxHeight="100.0" maxWidth="100.0" minHeight="100.0" minWidth="100.0" prefHeight="100.0" prefWidth="100.0" scaleX="0.5" scaleY="0.5">
-                                       <children>
-                                          <ImageView fx:id="generalOptionButton" fitHeight="100.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
-                                             <image>
-                                                <Image url="@..\assets/images/general_option_icon.png" />
-                                             </image>
-                                             <effect>
-                                                <ColorAdjust brightness="0.25" />
-                                             </effect>
-                                          </ImageView>
-                                       </children>
-                                       <VBox.margin>
-                                          <Insets top="50.0" />
-                                       </VBox.margin>
-                                    </Pane>
-                                 </children>
-                              </VBox>
-                           </children>
-                        </AnchorPane>
-                    </content>
-                  </ScrollPane>
-               </children></VBox>
-            <VBox fx:id="TabVBox" prefHeight="200.0" prefWidth="1950.0" stylesheets="@VisUI.css" HBox.hgrow="ALWAYS">
-               <children>
-                  <HBox fx:id="ButtonMainLine" minHeight="100.0" prefHeight="100.0" prefWidth="200.0" stylesheets="@VisUI.css">
-                     <children>
-                        <HBox prefHeight="100.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="150.0">
-                           <children>
-                              <Label text="Time" textFill="#808080">
-                                 <font>
-                                    <Font size="18.0" />
-                                 </font>
-                              </Label>
-                              <Label fx:id="timerText" text="00:00:00" textFill="#c3c3c3">
-                                 <font>
-                                    <Font name="System Bold" size="24.0" />
-                                 </font>
-                              </Label>
-                           </children>
-                           <opaqueInsets>
-                              <Insets />
-                           </opaqueInsets>
-                           <HBox.margin>
-                              <Insets />
-                           </HBox.margin>
-                           <padding>
-                              <Insets left="20.0" right="20.0" />
-                           </padding>
-                        </VBox>
-                     </children></HBox>
-               </children>
-            </VBox>
-         </children>
-      </HBox>
-   </children>
+                    </children>
+                    <padding>
+                        <Insets left="20.0" right="20.0"/>
+                    </padding>
+                </VBox>
+            </children>
+        </HBox>
+
+        <!-- Contenu principal prend tout l'espace restant -->
+        <HBox fx:id="MainHBox" stylesheets="@VisUI.css" AnchorPane.topAnchor="100.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
+    </children>
 </AnchorPane>
+

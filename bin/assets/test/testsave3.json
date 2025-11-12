@@ -1,0 +1,38 @@
+[ "Model.SaveFileDTO", {
+  "VTabs" : [ "java.util.ArrayList", [ [ "VisUIController.VTab.VTabDTO", {
+    "name" : "Tab 1",
+    "x" : 30,
+    "y" : 18
+  } ], [ "VisUIController.VTab.VTabDTO", {
+    "name" : "Tab 2",
+    "x" : 30,
+    "y" : 18
+  } ], [ "VisUIController.VTab.VTabDTO", {
+    "name" : "Tab 3",
+    "x" : 30,
+    "y" : 18
+  } ] ] ],
+  "ComPorts" : [ "java.util.ArrayList", [ [ "Serial.COMPortDTO", {
+    "id" : "e16ee3f7-db81-43cf-b903-87ee6ce8327a",
+    "name" : "None",
+    "portName" : "",
+    "baudrate" : 9600,
+    "numDataBits" : 8,
+    "stopBits" : "1",
+    "parity" : "No parity"
+  } ] ] ],
+  "VDatas" : [ "java.util.ArrayList", [ ] ],
+  "Widgets" : [ "java.util.ArrayList", [ {
+    "type" : "Widget",
+    "name" : "name1",
+    "id" : "183a69cc-cf0b-46fa-ab1b-4e80c1c7f61d",
+    "subType" : "null",
+    "dimension" : [ 1, 1, 4, 3 ]
+  }, {
+    "type" : "Chart",
+    "name" : "name2",
+    "id" : "1a32445c-5123-4444-81c6-4fbb7359567b",
+    "subType" : "null",
+    "dimension" : [ 7, 2, 5, 4 ]
+  } ] ]
+} ]

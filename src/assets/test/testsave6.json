@@ -1,0 +1,72 @@
+[ "Model.SaveFileDTO", {
+  "VTabs" : [ "java.util.ArrayList", [ [ "VisUIController.VTab.VTabDTO", {
+    "name" : "Tab 1",
+    "id" : "a70b406f-7bd2-46b1-8fe2-d263e89ba598",
+    "x" : 30,
+    "y" : 18
+  } ], [ "VisUIController.VTab.VTabDTO", {
+    "name" : "Tab 2",
+    "id" : "e9ade645-5214-4afd-9a1c-b9efe6f94769",
+    "x" : 30,
+    "y" : 18
+  } ], [ "VisUIController.VTab.VTabDTO", {
+    "name" : "Tab 3",
+    "id" : "c0d5c674-5b66-440e-9300-02f4cab649d4",
+    "x" : 30,
+    "y" : 18
+  } ] ] ],
+  "ComPorts" : [ "java.util.ArrayList", [ [ "Serial.COMPortDTO", {
+    "id" : "aa9871e3-502e-499f-9ebb-309a3ef94a37",
+    "name" : "testcom",
+    "portName" : "",
+    "baudrate" : 9600,
+    "numDataBits" : 8,
+    "stopBits" : "1",
+    "parity" : "No parity"
+  } ] ] ],
+  "VDatas" : [ "java.util.ArrayList", [ [ "VData.VDataDTO", {
+    "id" : "bf7ffc92-d9f0-41a6-943c-0351699de8e7",
+    "name" : "data1",
+    "type" : "Integer",
+    "expression" : "x",
+    "comPort" : "aa9871e3-502e-499f-9ebb-309a3ef94a37",
+    "DTSI" : 0,
+    "DTBL" : 8
+  } ], [ "VData.VDataDTO", {
+    "id" : "67b771f2-c569-4211-9877-7cfbee778b0a",
+    "name" : "data2",
+    "type" : "Integer",
+    "expression" : "x+12",
+    "comPort" : "aa9871e3-502e-499f-9ebb-309a3ef94a37",
+    "DTSI" : 0,
+    "DTBL" : 8
+  } ], [ "VData.VDataDTO", {
+    "id" : "2f3dd569-c39c-4ffe-a4a5-48b8d50bd597",
+    "name" : "data3",
+    "type" : "Integer",
+    "expression" : "1.3*x",
+    "comPort" : "aa9871e3-502e-499f-9ebb-309a3ef94a37",
+    "DTSI" : 0,
+    "DTBL" : 8
+  } ], [ "VData.VDataDTO", {
+    "id" : "1735a917-62f0-486d-94fe-5c0cdca135a4",
+    "name" : "data4",
+    "type" : "Integer",
+    "expression" : "1.5*x-20",
+    "comPort" : "aa9871e3-502e-499f-9ebb-309a3ef94a37",
+    "DTSI" : 0,
+    "DTBL" : 8
+  } ] ] ],
+  "Widgets" : [ "java.util.ArrayList", [ {
+    "type" : "Chart",
+    "name" : "chart",
+    "id" : "de22dda6-da05-4da2-ad7d-06315dc8a8c8",
+    "subType" : "null",
+    "vTab" : "a70b406f-7bd2-46b1-8fe2-d263e89ba598",
+    "dimension" : [ 0, 0, 6, 4 ],
+    "xTimeData" : 10.0,
+    "hexColorSetList" : [ "java.util.ImmutableCollections$ListN", [ "#FF5E2DFF", "#1B9AAAFF", "#FFC43DFF", "#5F53E5FF", "#96FF7FFF", "#EF476FFF", "#F8FFE5FF", "#5DF5FFFF", "#FF8A75FF", "#06D6A0FF" ] ],
+    "seriesNames" : [ "java.util.ImmutableCollections$ListN", [ "Data set 1", "Data set 2", "Data set 3", "Data set 4" ] ],
+    "vdataIds" : [ "java.util.ImmutableCollections$ListN", [ "bf7ffc92-d9f0-41a6-943c-0351699de8e7", "67b771f2-c569-4211-9877-7cfbee778b0a", "2f3dd569-c39c-4ffe-a4a5-48b8d50bd597", "1735a917-62f0-486d-94fe-5c0cdca135a4" ] ]
+  } ] ]
+} ]

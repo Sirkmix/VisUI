@@ -1,0 +1,184 @@
+Pane{
+    -fx-background-color: #1e2024; -fx-border-color: #ff000000;
+    -fx-background-radius: 0 0 0 0;
+    -fx-border-radius: 0 0 0 0;
+}
+
+ScrollPane{
+    -fx-background-color: #1e2024; -fx-border-color: #000000;
+    -fx-background-radius: 0 0 0 0;
+    -fx-border-radius: 0 0 0 0;
+}
+
+.text-field {
+    -fx-border-color: #ff5e2d;
+    -fx-border-width: 0 0 1 0;
+    -fx-background-color: #1e2024;
+    -fx-text-fill: #ff5e2d;
+    -fx-font-size: 9pt ;
+}
+
+.text-field .content{
+    -fx-background-color: #000000;
+}
+
+Label{
+    -fx-text-fill: #ff5e2d;
+    -fx-font-size: 12pt ;
+}
+
+.titled-pane 
+{   
+    -fx-text-fill: #ff5e2d;
+    -fx-font-size: 12pt ;
+    -fx-border-color: black;
+    -fx-background-color: transparent;
+}
+.titled-pane > .title {
+    -fx-border-color: black;
+    -fx-border-width: 0 0 1 0;
+    -fx-background-insets: 0;
+    -fx-padding: 4 8 4 8;
+    -fx-background-color: #25272C; 
+}
+.titled-pane > *.content 
+{
+    -fx-border-color: transparent;
+    -fx-border-width: 1;
+    -fx-background-color: #1e2024;
+}
+
+.spinner .increment-arrow-button,
+.spinner .decrement-arrow-button {
+    -fx-background-color: #25272C;
+    -fx-border-color: #000000;
+}
+
+.combo-box .list-cell 
+{
+    -fx-border-color: transparent;
+    -fx-background-color: #25272C;
+    -fx-text-fill: #ff5e2d;
+    -fx-font-size: 9pt ;
+}
+.combo-box-popup .list-view 
+{
+    -fx-background-color: #000000;
+}
+
+.combo-box-base  
+{
+    -fx-background-color: #1e2024, transparent, transparent, #1e2024;
+    -fx-border-color: #000000;
+}
+.combo-box-base:focused {
+    -fx-background-color: #1e2024, transparent, transparent, #1e2024;
+    -fx-border-color: #000000;
+}
+
+
+.table-view .column-header-background{
+    -fx-background-color: #1e2024;
+}
+.table-view .column-header-background .label{
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+}
+.table-view .column-header {
+    -fx-background-color: transparent;
+}
+
+.table-view .table-cell{
+    -fx-text-fill: white;
+}
+
+.table-row-cell{
+    -fx-background-color: -fx-table-cell-border-color, #25272C;
+    -fx-background-insets: 0, 0 0 1 0;
+    -fx-padding: 0.0em; /* 0 */
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #1e2024;
+    -fx-background-insets: 0;
+    -fx-background-radius: 1;
+}
+
+.table-view .table-cell:selected{
+    -fx-text-fill: #ff5e2d;
+}
+
+.table-row-cell{
+    -fx-border-color: #000000;
+    -fx-table-cell-border-color:#000000;
+}
+
+.table-view{
+    -fx-border-color: #000000;
+}
+
+.table-view .show-hide-columns-button {
+    -fx-background-color: #000000;
+    -fx-border-color: -fx-box-border;
+    -fx-border-insets: -1 -1 0 0;
+}
+
+.table-view{
+    -fx-background-color: transparent;
+ }
+
+ .table-view .filler{
+    -fx-background-color: transparent;
+}
+
+
+.button{
+    -fx-background-color: #1e2024; -fx-border-color: #000000;
+    -fx-text-fill: white;
+    -fx-background-radius: 0 0 0 0;
+    -fx-border-radius: 0 0 0 0;
+}
+
+
+#headerHBox{
+    -fx-background-color: transparent; -fx-border-color: transparent;
+    -fx-background-radius: 0 0 0 0;
+    -fx-border-radius: 0 0 0 0;
+}
+
+VBox{
+    -fx-background-color: #1e2024; -fx-border-color: transparent;
+    -fx-background-radius: 0 0 0 0;
+    -fx-border-radius: 0 0 0 0;
+    -fx-background-insets: 0;
+}
+HBox{
+    -fx-background-color: #1e2024; -fx-border-color: transparent;
+    -fx-background-radius: 0 0 0 0;
+    -fx-border-radius: 0 0 0 0;
+}
+
+#DataMenuListBackground{
+    -fx-background-color: #1e2024; -fx-border-color: transparent;
+    -fx-background-radius: 0 0 0 0;
+    -fx-border-radius: 0 0 0 0;
+}
+
+.table-cell .check-box {
+    -fx-background-color: #25272C;
+    -fx-padding: 4px;
+    -fx-border-color: #000000;
+}
+.table-cell .check-box .box {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 2;
+    -fx-min-width: 14;
+    -fx-min-height: 14;
+    -fx-max-width: 14;
+    -fx-max-height: 14;
+}
+.table-cell .check-box:selected .mark {
+    -fx-background-color: white;
+}
+

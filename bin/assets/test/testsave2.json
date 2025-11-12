@@ -1,0 +1,35 @@
+[ "Model.SaveFileDTO", {
+  "VTabs" : [ "java.util.ArrayList", [ [ "VisUIController.VTab.VTabDTO", {
+    "name" : "Tab 1",
+    "x" : 30,
+    "y" : 18
+  } ], [ "VisUIController.VTab.VTabDTO", {
+    "name" : "Tab 2",
+    "x" : 30,
+    "y" : 18
+  } ], [ "VisUIController.VTab.VTabDTO", {
+    "name" : "Tab 3",
+    "x" : 30,
+    "y" : 18
+  } ] ] ],
+  "ComPorts" : [ "java.util.ArrayList", [ [ "Serial.COMPortDTO", {
+    "id" : "0aacda3d-3691-4fe9-a64a-722f858acfdc",
+    "name" : "None",
+    "portName" : "",
+    "baudrate" : 9600,
+    "numDataBits" : 8,
+    "stopBits" : "1",
+    "parity" : "No parity"
+  } ] ] ],
+  "VDatas" : [ "java.util.ArrayList", [ ] ],
+  "Widgets" : [ "java.util.ArrayList", [ {
+    "type" : "Chart",
+    "name" : "name45",
+    "id" : "9e8bca21-c5ae-458f-875f-175f84fac86f",
+    "subType" : "null",
+    "dimension" : [ 2, 1, 6, 4 ],
+    "xTimeData" : 30.0,
+    "hexColorSetList" : [ "java.util.ImmutableCollections$ListN", [ "#FF5E2DFF", "#1B9AAAFF", "#FFC43DFF", "#5F53E5FF", "#96FF7FFF", "#EF476FFF", "#F8FFE5FF", "#5DF5FFFF", "#FF8A75FF", "#06D6A0FF" ] ],
+    "seriesNames" : [ "java.util.ImmutableCollections$ListN", [ "Data set 10", "Data set 20", "Data set 30", "Data set 40", "Data set 50" ] ]
+  } ] ]
+} ]

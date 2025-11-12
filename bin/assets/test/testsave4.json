@@ -1,0 +1,62 @@
+{
+  "vtabs": [
+    {
+      "name": "Tab 1",
+      "x": 30,
+      "y": 18
+    },
+    {
+      "name": "Tab 2",
+      "x": 30,
+      "y": 18
+    },
+    {
+      "name": "Tab 3",
+      "x": 30,
+      "y": 18
+    },
+    {
+      "name": "new Tab",
+      "x": 15,
+      "y": 10
+    }
+  ],
+  "comPorts": [
+    {
+      "id": "aa89a4e4-515d-4000-a564-6d029aa2f2de",
+      "name": "test1",
+      "portName": "",
+      "baudrate": 10800,
+      "numDataBits": 4,
+      "stopBits": "1",
+      "parity": "Even"
+    },
+    {
+      "id": "d2420438-7ff1-46cc-b6d1-5208467883cf",
+      "name": "test2",
+      "portName": "",
+      "baudrate": 9600,
+      "numDataBits": 9,
+      "stopBits": "2",
+      "parity": "Odd"
+    }
+  ],
+  "vdatas": [
+    {
+      "typeName": "Integer",
+      "name": "slt1",
+      "expression": "x",
+      "comPort": "aa89a4e4-515d-4000-a564-6d029aa2f2de",
+      "DTSI": 4,
+      "DTBL": 8
+    },
+    {
+      "typeName": "Integer",
+      "name": "slt2",
+      "expression": "x+2",
+      "comPort": "f120ef47-7dfc-4781-a56f-3bd3f1363a91",
+      "DTSI": 8,
+      "DTBL": 8
+    }
+  ]
+}

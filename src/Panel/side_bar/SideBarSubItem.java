@@ -20,11 +20,14 @@ public class SideBarSubItem extends HBox {
 
         setPadding(new Insets(5, 10, 5, 30)); // indenté
         getChildren().add(label);
-        getStyleClass().add("sidebar-subitem");
 
-        setOnMouseEntered(e -> setStyle("-fx-background-color: #333333;"));
-        setOnMouseExited(e -> setStyle("-fx-background-color: transparent;"));
+        this.getStyleClass().add("overableHBox");
 
+
+    }
+
+    public String getTitle(){
+        return title;
     }
 
 }

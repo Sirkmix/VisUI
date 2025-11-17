@@ -14,6 +14,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.control.Label;
 import javafx.scene.control.Separator;
+import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -21,10 +22,13 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.stage.Popup;
 
 public class SideBarItem extends VBox {
 
     public static final int VBOX_PADDING = 10;
+
+    private SideBar parentSidebar;
 
     private String title;
     private String iconPath;
@@ -36,12 +40,16 @@ public class SideBarItem extends VBox {
     private HBox subItemsHBox; // separator + sub items
     private VBox subItemsVBox; // sous-items
     private ImageView arrowIcon;
+    private Region spacer;
+
+    private Popup menuPopup;
 
     private List<SideBarSubItem> subItems = new ArrayList<>();
 
     private boolean expanded = false;
 
-    public SideBarItem(String title , String iconPath ){
+    public SideBarItem( SideBar parentSidebar , String title , String iconPath ){
+        this.parentSidebar = parentSidebar;
         this.title = title;
         this.iconPath = iconPath;
 
@@ -66,7 +74,7 @@ public class SideBarItem extends VBox {
         arrowIcon.setVisible(false); // cachée tant qu’il n’y a pas de subitems
 
         // --- Espaceur flexible entre texte et flèche ---
-        Region spacer = new Region();
+        spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
         // --- Header (icône + label + flèche) ---
@@ -75,15 +83,17 @@ public class SideBarItem extends VBox {
         headerBox.setPadding(new Insets(5));
         headerBox.setSpacing(5);
         headerBox.setCursor(Cursor.HAND);
-        headerBox.getStyleClass().add("sidebar-item-header");
+        headerBox.getStyleClass().add("overableHBox");
 
         // --- Sous-items ---
         subItemsHBox = new HBox();
+        subItemsHBox.getStyleClass().add("transparentBox");
 
         subItemsVBox = new VBox();
         subItemsVBox.setSpacing(2);
         subItemsVBox.setVisible(false);
         subItemsVBox.setManaged(false);
+        subItemsVBox.getStyleClass().add("transparentBox");
 
         HBox.setHgrow(subItemsVBox, Priority.ALWAYS);
         subItemsVBox.setMaxWidth(Double.MAX_VALUE);
@@ -93,7 +103,13 @@ public class SideBarItem extends VBox {
         getChildren().addAll(headerBox, subItemsHBox);
 
         // --- Interaction : clic sur le header ---
-        headerBox.addEventHandler(MouseEvent.MOUSE_CLICKED, e -> toggleSubItems());
+        headerBox.addEventHandler(MouseEvent.MOUSE_CLICKED, e -> {
+            if (parentSidebar.isExpanded()) {
+                toggleSubItems();
+            } else {
+                showPopup();
+            }
+        });
     }
 
     public void addSubItem(SideBarSubItem subItem) {
@@ -130,6 +146,42 @@ public class SideBarItem extends VBox {
         arrowIcon.setRotate(expanded ? 0 : 180);
     }
 
+    private void showPopup(){
+        // if no sub item, nothing to show
+        if (subItems.isEmpty()) return;
+
+        // if already open, close it
+        if (menuPopup != null && menuPopup.isShowing()) {
+            menuPopup.hide();
+            return;
+        }
+
+        // create popup
+        VBox popupContent = new VBox();
+        popupContent.getStyleClass().add("popupVBox");
+        popupContent.setPadding(new Insets(10));
+        for (SideBarSubItem s : subItems) {
+            HBox item = new HBox(new Label(s.getTitle()));
+            item.getStyleClass().add("overableHBox");
+            item.setPadding(new Insets(8));
+            item.setOnMouseClicked(ev -> {
+                System.out.println("Clicked: " + s.getTitle());
+                menuPopup.hide();
+            });
+            popupContent.getChildren().add(item);
+        }
+
+        menuPopup = new Popup();
+        menuPopup.getContent().add(popupContent);
+        menuPopup.setAutoHide(true);
+
+        // popup position
+        double x = this.localToScreen(this.getWidth(), 0).getX();
+        double y = this.localToScreen(0, 0).getY();
+    
+        menuPopup.show(this.getScene().getWindow(), x, y);
+    }
+
     // appelé depuis SideBar quand elle est réduite/étendue
     public void setCollapsedMode(boolean collapsed) {
         label.setVisible(!collapsed);
@@ -144,7 +196,23 @@ public class SideBarItem extends VBox {
             subItemSeparator.setManaged(subVisible);
         }
 
+        if( collapsed ){
+            headerBox.setAlignment(Pos.CENTER);
+            headerBox.getChildren().clear();
+            headerBox.getChildren().addAll(icon);
+
+        }else{
+            headerBox.setAlignment(Pos.CENTER);
+            headerBox.getChildren().clear();
+            headerBox.getChildren().addAll(icon, label, spacer, arrowIcon);
+        }
+
         arrowIcon.setVisible(!collapsed && !subItems.isEmpty());
+    }
+
+    public void applyEffect( ColorAdjust ca){
+        arrowIcon.setEffect(ca);
+        icon.setEffect(ca);
     }
     
 }

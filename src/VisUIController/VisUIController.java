@@ -44,9 +44,6 @@ import javafx.scene.layout.VBox;
 
 
 public class VisUIController {
-    
-    @FXML
-    private VBox TabVBox;
 
     @FXML
     private HBox MainHBox;
@@ -54,6 +51,8 @@ public class VisUIController {
 
     @FXML
     private Label timerText;
+    @FXML
+    private Label TimeTextLabel;
 
 
     public SideBar sideBar;
@@ -125,6 +124,8 @@ public class VisUIController {
                 }
             };
         timer.start();
+        TimeTextLabel.getStyleClass().add("bigLabel");
+        timerText.getStyleClass().add("timerLabel");
 
 
 
@@ -213,7 +214,6 @@ public class VisUIController {
         }
 
         if( mode == Model.Mode.Home ){
-            StackPane stack = (StackPane) TabVBox.getChildren().get(1);
             for( int i = 0 ; i < stack.getChildren().size() ; i++ ){
                 Node n = stack.getChildren().get(i);
                 if( n.getId() == "WidgetPane"){
@@ -228,7 +228,6 @@ public class VisUIController {
         }
 
         if( mode == Model.Mode.Add || mode == Model.Mode.Move || mode == Model.Mode.WidgetOption || mode == Model.Mode.Delete ){
-            StackPane stack = (StackPane) TabVBox.getChildren().get(1);
             for( int i = 0 ; i < stack.getChildren().size() ; i++ ){
                 Node n = stack.getChildren().get(i);
                 

@@ -175,9 +175,10 @@ public class VTab {
         
                 if (!exists) {
                     Pane p = new Pane();
-                    p.setId("GridBackgroundPane");
-                    p.getStylesheets().add("VisUIController/VisUI.css");
+                    //p.setId("GridBackgroundPane");
+                    p.setId("paneInGrid");
                     grid.add(p, col, row);
+
                 }
             }
         }

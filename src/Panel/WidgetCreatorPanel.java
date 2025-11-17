@@ -5,6 +5,7 @@ import java.util.Random;
 import Model.Debug;
 import Model.Model;
 import Model.Selector;
+import Panel.side_bar.SideBar;
 import Widgets.Widget;
 import data_menu.DataMenuList;
 import data_menu.DefaultDataMenu;
@@ -14,11 +15,13 @@ import Widgets.BarChartWidget;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.control.SplitPane;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import javafx.scene.control.Label;
@@ -39,40 +42,30 @@ import javafx.scene.control.ToggleButton;
 
 public class WidgetCreatorPanel extends Pane {
 
-    private boolean isnewWidget;
+    private boolean isNewWidget;
+
+    @FXML
+    private SplitPane root;
+
+    @FXML
+    private Button applyButton;
+
+    @FXML
+    private Label configureWidgetTypeLabel;
+    @FXML
+    private Label previewLabel;
 
 
     @FXML
-    private Pane root;
+    private VBox mainVBox;
     @FXML
-    private AnchorPane MainAnchor;
-    @FXML
-    private ScrollPane MainScrollPane;
-    @FXML
-    private HBox MainHBox;
-    @FXML
-    private VBox CentralVBox;
-    @FXML
-    private Button ApplyButton;
-    @FXML
-    private Label ConfigureWidgetTypeLabel;
+    private VBox dataMenuVBox;
 
     @FXML
-    private VBox LeftSubVBox;
-
-    @FXML
-    private HBox DataMenuHBox;
-
-    @FXML
-    private VBox DataMenuVBox;
-    @FXML
-    private VBox DataMenuBorder;
+    private HBox buttonHBox;
 
 
-    @FXML
-    private ToggleButton ChartWidgetButton;
-    @FXML
-    private ToggleButton BarChartWidgetButton;
+
 
 
     public WidgetCreatorPanel() {
@@ -82,7 +75,7 @@ public class WidgetCreatorPanel extends Pane {
 
     public WidgetCreatorPanel( boolean reset ) {
 
-        isnewWidget = reset;
+        isNewWidget = reset;
 
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("WidgetCreatorPanel.fxml"));
         fxmlLoader.setController(this);
@@ -97,72 +90,68 @@ public class WidgetCreatorPanel extends Pane {
 
         root.widthProperty().addListener((obs, oldVal, newVal) -> {
             setSize();
-       });
+        });
        
-       root.heightProperty().addListener((obs, oldVal, newVal) -> {
+        root.heightProperty().addListener((obs, oldVal, newVal) -> {
             setSize();
-       });
-
-       DataMenuBorder.widthProperty().addListener((obs, oldVal, newVal) -> {
-        setSize();
-        });
-
-       Model.setWidgetCreatorPanel(this);
-
-       if( isnewWidget ){
-            Model.resetWidgetToView();
-       }
-       
-
-       int n = CentralVBox.getChildren().size();
-
-
-       Model.getWidgetToView().setWidget(Selector.getSelectionCell());
-
-       
-
-       Model.getWidgetToView().setDataMenu();
-
-       Model.getWidgetToView().setPreviewMode(true);
-       Group widgetHolder = new Group(Model.getWidgetToView().asPane());
-
-       CentralVBox.getChildren().add(n - 1, widgetHolder);
-
-
-
-
-       ConfigureWidgetTypeLabel.setText( "Configure");
-
-       ApplyButton.setOnAction(value ->  {
-            addPreviewToGrid();
         });
 
 
-        // widget type selection
-        ChartWidgetButton.addEventHandler(MouseEvent.MOUSE_CLICKED, new EventHandler<MouseEvent>() {
-            @Override
-            public void handle(MouseEvent event) {
-                widgetTypeButtonControl( ChartWidget.class );
-                event.consume();
-            }
-       });
-       BarChartWidgetButton.addEventHandler(MouseEvent.MOUSE_CLICKED, new EventHandler<MouseEvent>() {
-            @Override
-            public void handle(MouseEvent event) {
-                widgetTypeButtonControl( BarChartWidget.class );
-                event.consume();
-            }
-        });
+        Model.setWidgetCreatorPanel(this);
+
+        if( isNewWidget ){
+                Model.resetWidgetToView();
+        }
+
+
+        mainVBox.getStyleClass().add("sideBarVBox");
+        dataMenuVBox.getStyleClass().add("sideBarVBox");
+        root.setPadding(new Insets(SideBar.MAIN_VBOX_PADDING));
+
+        mainVBox.setPadding(new Insets(2*SideBar.MAIN_VBOX_PADDING));
+        dataMenuVBox.setPadding(new Insets(2*SideBar.MAIN_VBOX_PADDING));
+
+        buttonHBox.getStyleClass().add("transparentBox");
+
+
+        configureWidgetTypeLabel.getStyleClass().add("hugeLabel");
+        previewLabel.getStyleClass().add("bigLabel");
+
+
+        applyButton.getStyleClass().add("importantButton");
+        
+
+
+        Model.getWidgetToView().setWidget(Selector.getSelectionCell());
+
+        
+
+        Model.getWidgetToView().setDataMenu();
+
+        Model.getWidgetToView().setPreviewMode(true);
+        //Group widgetHolder = new Group(Model.getWidgetToView().asPane());
+
+        int n = mainVBox.getChildren().size();
+        mainVBox.getChildren().add(n - 1, Model.getWidgetToView().asPane());
+
+
+
+
+        configureWidgetTypeLabel.setText( "Configure");
+
+        applyButton.setOnAction(value ->  {
+                addPreviewToGrid();
+            });
+
+
 
     }
 
     public void setSize(){
-        MainHBox.setPrefWidth( root.getWidth());
-        MainHBox.setPrefHeight( root.getHeight() );
 
         
         // A CHANGER   !!!!!!!
-        for (var datamenu : DataMenuVBox.getChildren()) {
+        for (var datamenu : dataMenuVBox.getChildren()) {
 
             if (datamenu instanceof Pane pane) {
 
@@ -171,11 +160,11 @@ public class WidgetCreatorPanel extends Pane {
                 
 
                 if (userData instanceof GroupDataMenu) {
-                    ((GroupDataMenu)userData).setWidth( DataMenuBorder.getWidth() - 2*DefaultDataMenu.border );
+                    ((GroupDataMenu)userData).setWidth( dataMenuVBox.getWidth() - 2*DefaultDataMenu.border );
                 }else{
 
                     DefaultDataMenu menu = (DefaultDataMenu) datamenu.getUserData();
-                    menu.setWidth( DataMenuBorder.getWidth() - 2*DefaultDataMenu.border );
+                    menu.setWidth( dataMenuVBox.getWidth() - 2*DefaultDataMenu.border );
                 }
             }
         }
@@ -187,59 +176,23 @@ public class WidgetCreatorPanel extends Pane {
     }
 
     
-    public Pane asPane() {
+    public SplitPane asSplitPane() {
         return root;
     }
 
-    public void widgetTypeButtonControl( Class<? extends Widget> type ){
-
-        // button control
-        for( int i = 0 ; i < LeftSubVBox.getChildren().size() ; i++ ){
-
-            if( LeftSubVBox.getChildren().get(i).isHover() ){
-                ((ToggleButton) LeftSubVBox.getChildren().get(i)).setSelected(true);
-            }else{
-                ((ToggleButton) LeftSubVBox.getChildren().get(i)).setSelected(false);
-            }
-        }
-
-        // widget preview control
-        if( Model.getWidgetToView().getClass() != type ){
-
-            Model.changeWidgetType(type);
-
-            int n = CentralVBox.getChildren().size();
-
-            Model.getWidgetToView().setPreviewMode(true);
-            Model.getWidgetToView().setWidget(Selector.getSelectionCell());
-     
-            Group widgetHolder = new Group(Model.getWidgetToView().asPane());
-     
-            CentralVBox.getChildren().set( n-2 , widgetHolder );
-
-
-            ConfigureWidgetTypeLabel.setText( "Configure " + Model.getWidgetToView().getClass().getSimpleName() );
-
-            Model.getWidgetToView().setDataMenu();
-
-            setSize();
-            
-        }
-
-    }
 
     public void resetDataMenu(){
-        DataMenuVBox.getChildren().clear();
+        dataMenuVBox.getChildren().clear();
         Model.resetDataMenuList();
     }
 
     public void addDataMenu( DefaultDataMenu d){
-        DataMenuVBox.getChildren().add( d.asPane() );
+        dataMenuVBox.getChildren().add( d.asPane() );
         Model.addToDataMenuList(d);
     }
 
     public VBox getWidgetVBox(){
-        return CentralVBox;
+        return mainVBox;
     }
 
     public void addPreviewToGrid(){
@@ -249,7 +202,7 @@ public class WidgetCreatorPanel extends Pane {
         //Model.getWidgetToView().showInfo(); // for debug
 
 
-        if( isnewWidget ){
+        if( isNewWidget ){
             Model.addWidget(Model.getWidgetToView());
         }else{
             Model.changeWidget();

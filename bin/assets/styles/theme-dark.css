@@ -1,0 +1,251 @@
+
+/*
+    --primary-background-color: #25272C;   
+    --secondary-background-color: #2E3137;         
+    --tertiary-background-color: #1C1E21;    
+
+    #212327
+
+    --primary-border-color: #000000;   
+*/
+
+
+Pane {
+    -fx-background-color: #25272C;
+}
+
+HBox {
+    -fx-background-color: #25272C;
+}
+
+VBox {
+    -fx-background-color: #25272C;
+}
+
+GridPane{
+    /*-fx-background-color: #131416; */
+    -fx-background-color: #25272C;
+}
+
+ScrollPane{
+    -fx-background-color: transparent;
+}
+ScrollPane .viewport {
+    -fx-background-color: transparent; 
+}
+
+SplitPane {
+    -fx-background-color: #25272C;
+}
+.split-pane-divider {
+    -fx-background-color: #1C1E21;
+    -fx-background-radius: 10;
+    -fx-padding: 0 8 0 8;
+    -fx-background-insets: 7;
+}
+
+
+
+
+.importantButton {
+    -fx-background-color: #25272C;
+    -fx-text-fill: #ff7a4a;
+    -fx-padding: 6 30;     
+    -fx-border-width: 2;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-border-color: #2E3137;
+
+    -fx-font-size: 18;
+    -fx-font-weight: bold;
+
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+}
+
+.importantButton:hover {
+    -fx-border-color: #ff7a4a;
+}
+
+
+AnchorPane{
+    -fx-background-color: #25272C;
+}
+
+Label{
+    -fx-text-fill: #DDDDDD;
+}
+
+.separator .line {
+    -fx-border-width: 0.5, 1;
+    -fx-border-color: #DDDDDD ;
+}
+
+.transparentBox{
+    -fx-background-color: transparent;
+}
+
+
+#paneInGrid{
+    -fx-background-color: #1C1E21;
+    -fx-background-radius: 5%;
+    -fx-border-color: #000000 ;
+}
+
+
+.popupVBox{
+    -fx-background-color: #25272C;
+    -fx-border-color: #414247 ;
+}
+
+
+.overableHBox {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6px;
+}
+.overableHBox:hover {
+    -fx-background-color: #ffffff0f;
+    -fx-background-radius: 6px;
+}
+.overablePane {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6px;
+}
+.overablePane:hover {
+    -fx-background-color: #ffffff0f;
+    -fx-background-radius: 6px;
+}
+
+.sideBarVBox{
+    -fx-background-color: #1C1E21;
+    -fx-border-color: transparent;
+    -fx-background-radius: 10px;
+}
+.sideBarVBox .contentBox {
+    -fx-background-color: #1C1E21;      /* Fond sombre pour le contenu */
+    -fx-background-radius: 10px;        /* Coins arrondis pour le contenu */
+}
+
+
+
+
+/*    SCROLLPANE  */
+
+/* Personnaliser les barres de défilement (horizontal et vertical) */
+ScrollPane .scroll-bar {
+    -fx-background-color: transparent; /* Fond transparent pour la barre elle-même */
+    -fx-border-color: transparent; /* Pas de bordure par défaut */
+    -fx-border-radius: 10px; /* Coins arrondis */
+}
+
+/* Personnaliser le rail (la zone où la barre de défilement se déplace) */
+ScrollPane .scroll-bar .track {
+    -fx-background-color: #25272C; /* Fond du rail (gris foncé ici) */
+    -fx-background-radius: 10px; /* Coins arrondis du rail */
+}
+
+/* Personnaliser le pouce (la partie mobile de la barre de défilement) */
+ScrollPane .scroll-bar .thumb {
+    -fx-background-color: #454545; /* Couleur du pouce (gris moyen ici) */
+    -fx-background-radius: 10px; /* Coins arrondis du pouce */
+}
+
+/* Lorsque la barre de défilement est survolée (pour un effet au survol) */
+ScrollPane .scroll-bar:hover {
+    -fx-background-color: #25272C; /* Fond plus foncé de la barre au survol */
+}
+
+/* Personnaliser la barre de défilement horizontale */
+ScrollPane .scroll-bar:horizontal {
+    -fx-background-color: transparent; /* Fond transparent pour la barre horizontale */
+}
+
+/* Personnaliser la barre de défilement verticale */
+ScrollPane .scroll-bar:vertical {
+    -fx-background-color: transparent; /* Fond transparent pour la barre verticale */
+}
+
+ScrollPane .scroll-bar:vertical {
+    -fx-pref-width: 14px; /* Largeur de la barre verticale */
+}
+ScrollPane .scroll-bar:horizontal {
+    -fx-pref-height: 14px; /* Hauteur de la barre horizontale */
+}
+
+ScrollPane .scroll-bar .thumb:hover {
+    -fx-background-color: #595959; /* Change la couleur du pouce au survol */
+}
+
+.scroll-bar > .increment-button > .increment-arrow,
+.scroll-bar > .decrement-button > .decrement-arrow {
+    -fx-background-color: #454545;
+}
+
+.scroll-bar > .increment-button ,
+.scroll-bar > .decrement-button  {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar > .increment-button:hover > .increment-arrow,
+.scroll-bar > .decrement-button:hover > .decrement-arrow {
+    -fx-background-color: #595959;
+}
+
+.scroll-bar > .increment-button:hover ,
+.scroll-bar > .decrement-button:hover  {
+    -fx-background-color: transparent;
+}
+
+
+ScrollPane > .corner {    
+    -fx-background-color: #25272C ;
+}
+
+/* TABPANE */
+
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #25272C;
+}
+.tab {
+    -fx-pref-width: 250 ;
+    -fx-border-width: 0 0 3 0;
+    -fx-border-color: #25272C #25272C #1A1B1E #25272C
+} 
+.tab:selected 
+{
+    -fx-border-width: 0 0 3 0;
+    -fx-border-color: #25272C #25272C #f88d6c #25272C
+}
+
+.tab-pane .tab {
+    -fx-background-color: #25272C;
+}
+.tab .tab-label { 
+    -fx-alignment: CENTER;
+    -fx-text-fill: #ff7a4a;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+.tab-pane:focused>.tab-header-area>.headers-region>.tab:selected .focus-indicator {
+    -fx-border-color: transparent;
+ }
+
+
+
+
+
+ /* DATA MENU */
+
+ .paneDataMenu{
+    -fx-background-color: #1e2024; -fx-border-color: #ff0000;
+    -fx-background-radius: 0 0 0 0;
+    -fx-border-radius: 0 0 0 0;
+}
+
+
+ /* ----------------------------------------- */
+
+
+
+
+

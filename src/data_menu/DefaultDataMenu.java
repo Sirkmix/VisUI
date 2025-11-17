@@ -24,9 +24,11 @@ public class DefaultDataMenu {
 
         pane = new Pane();
 
-        pane.getStylesheets().add(getClass().getResource("DataMenu.css").toExternalForm());
+        //pane.getStylesheets().add(getClass().getResource("DataMenu.css").toExternalForm());
 
-        pane.setStyle("-fx-background-color: #25272C; -fx-border-color: #000000; -fx-background-radius: 0 0 0 0; -fx-border-radius: 0 0 0 0;");
+        pane.setStyle("-fx-background-color: #ff0000; -fx-border-color: #000000; -fx-background-radius: 0 0 0 0; -fx-border-radius: 0 0 0 0;");
+
+        //pane.getStyleClass().add("paneDataMenu");
 
         pane.setUserData(this);
 

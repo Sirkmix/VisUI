@@ -1,0 +1,17 @@
+Label{
+    -fx-font-size: 12;
+}
+
+.bigLabel{
+    -fx-font-size: 18;
+}
+
+.hugeLabel{
+    -fx-font-size: 24;
+    -fx-font-weight: bold;
+}
+
+.timerLabel{
+    -fx-font-size: 24;
+    -fx-font-weight: bold;
+}

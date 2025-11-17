@@ -35,7 +35,7 @@ public class StringDataMenu extends DefaultDataMenu{
 
         type = "String";
 
-        pane.getChildren().add(hbox);
+        //pane.getChildren().add(hbox);
         hbox.setPadding(new Insets(5,10,2,10));
         hbox.setSpacing(10);
         hbox.setStyle("-fx-background-color: transparent; -fx-border-color: transparent; -fx-background-radius: 0 0 0 0; -fx-border-radius: 0 0 0 0;");

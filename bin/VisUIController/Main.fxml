@@ -7,16 +7,15 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" prefWidth="1920.0" prefHeight="1080.0" stylesheets="@VisUI.css">
+<AnchorPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" prefWidth="1920.0" prefHeight="1080.0">
     <children>
         <!-- Barre fixe en haut -->
         <HBox fx:id="ButtonMainLine" prefHeight="100.0" prefWidth="1920.0" minHeight="100.0"
-              AnchorPane.topAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0"
-              stylesheets="@VisUI.css">
+              AnchorPane.topAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
             <children>
                 <VBox alignment="CENTER" prefHeight="100.0" prefWidth="150.0">
                     <children>
-                        <Label text="Time" textFill="#808080">
+                        <Label fx:id="TimeTextLabel" text="Time" textFill="#808080">
                             <font>
                                 <Font size="18.0"/>
                             </font>
@@ -35,7 +34,7 @@
         </HBox>
 
         <!-- Contenu principal prend tout l'espace restant -->
-        <HBox fx:id="MainHBox" stylesheets="@VisUI.css" AnchorPane.topAnchor="100.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
+        <HBox fx:id="MainHBox"  AnchorPane.topAnchor="100.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
     </children>
 </AnchorPane>
 

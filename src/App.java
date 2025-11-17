@@ -24,8 +24,11 @@ public class App extends Application {
         fxmlLoader.setController(controllerInstance);
         Scene scene = new Scene(fxmlLoader.load(), 1600, 900);
 
-        String css = this.getClass().getResource("VisUIController/VisUI.css").toExternalForm();
-        scene.getStylesheets().add(css);
+        scene.getStylesheets().add(getClass().getResource("assets/styles/base.css").toExternalForm());
+        scene.getStylesheets().add(getClass().getResource("assets/styles/theme-dark.css").toExternalForm());
+
+        scene.getRoot().getStyleClass().add("dark-theme");
+
 
         stage.setTitle("VisUI");
         stage.setScene(scene);

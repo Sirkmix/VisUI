@@ -141,10 +141,9 @@ public class Selector {
             // get widget on mouse
             for (Node node : grid.getChildren()) {
 
-                if( node.getId() != "SelectorPane" && node.getId() != "GridBackgroundPane" ){
+                if( node.getId() != "SelectorPane" && node.getId() != "paneInGrid" ){
 
                     if( Utils.PointIsInPane(event.getX(),event.getY(),(Pane)node) ){
-                        
 
                         if( Model.getCurrentMode() == Model.Mode.Add ){
                             selectionIsOK = false;
@@ -228,7 +227,7 @@ public class Selector {
                 GridPane grid = Model.getGrid();
                 for (Node node : grid.getChildren()) {
 
-                    if( node.getId() != "SelectorPane" && node.getId() != "GridBackgroundPane" ){
+                    if( node.getId() != "SelectorPane" && node.getId() != "paneInGrid" ){
                         if( Utils.PointIsInPane(event.getX(),event.getY(),(Pane)node) ){
                             Point2D localPoint = node.screenToLocal(event.getScreenX(), event.getScreenY());
 
@@ -308,7 +307,7 @@ public class Selector {
                     }
                 }
 
-                stack.getChildren().add(widgetCreatorPanel.asPane());
+                stack.getChildren().add(widgetCreatorPanel.asSplitPane());
                 stack.getChildren().get( stack.getChildren().size() - 1 ).toFront();
 
             }
@@ -319,7 +318,7 @@ public class Selector {
                 if( selectionIsOK ){
                     GridPane grid = Model.getGrid();
                     for (Node node : grid.getChildren()) {
-                        if( node.getId() != "SelectorPane" && node.getId() != "GridBackgroundPane" ){
+                        if( node.getId() != "SelectorPane" && node.getId() != "paneInGrid" ){
                             if( Utils.PointIsInPane(Selection[0],Selection[1],(Pane)node) ){
 
                                 // get dimension of selector : the new dimension for the widget
@@ -359,7 +358,7 @@ public class Selector {
                 for (Node node : new ArrayList<>(grid.getChildren())) {
                 //for (Node node : grid.getChildren()) {
 
-                    if( node.getId() != "SelectorPane" && node.getId() != "GridBackgroundPane" ){
+                    if( node.getId() != "SelectorPane" && node.getId() != "paneInGrid" ){
 
                         if( Utils.PointIsInPane(event.getX(),event.getY(),(Pane)node) ){
 
@@ -395,7 +394,7 @@ public class Selector {
                                     }
                                 }
 
-                                stack.getChildren().add(Model.getWidgetCreatorPanel().asPane());
+                                stack.getChildren().add(Model.getWidgetCreatorPanel().asSplitPane());
                                 stack.getChildren().get( stack.getChildren().size() - 1 ).toFront();
 
                                 
@@ -441,7 +440,7 @@ public class Selector {
 
             if( Model.getCurrentMode() == Model.Mode.Move ){
                 for (Node node : grid.getChildren()) {
-                    if( node.getId() != "SelectorPane" && node.getId() != "GridBackgroundPane" ){
+                    if( node.getId() != "SelectorPane" && node.getId() != "paneInGrid" ){
                         if( Utils.PointIsInPane(Selection[0],Selection[1],(Pane)node) ){
 
                             double dX = X - Selection[0];
@@ -541,7 +540,7 @@ public class Selector {
 
                 selectionIsOK = true;
                 for (Node node : grid.getChildren()) {
-                    if( node.getId() != "SelectorPane" && node.getId() != "GridBackgroundPane" ){
+                    if( node.getId() != "SelectorPane" && node.getId() != "paneInGrid" ){
                         if( Utils.PaneIsOverlapping( (Pane)node , SelectorPane) ){ 
 
                             if( Model.getCurrentMode() == Model.Mode.Add ){

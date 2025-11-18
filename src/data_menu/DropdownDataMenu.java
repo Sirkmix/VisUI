@@ -17,41 +17,19 @@ public class DropdownDataMenu extends DefaultDataMenu{
 
     ComboBox userEntry = new ComboBox();
     
-    HBox hbox = new HBox();
-
-    int nameWidth = 300;
-
-    int dropdownWidth = 200;
-    int dropdownHeight = 30;
-    int dropdownMaxHeight = 150;
-
     
     public DropdownDataMenu(){
 
         type = "Dropdown";
 
-        pane.getChildren().add(hbox);
-        hbox.setPadding(new Insets(5,10,2,10));
-        hbox.setSpacing(10);
-        hbox.setStyle("-fx-background-color: transparent; -fx-border-color: transparent; -fx-background-radius: 0 0 0 0; -fx-border-radius: 0 0 0 0;");
-        HBox.setHgrow(hbox, Priority.ALWAYS);
+        name.setMinWidth(DefaultDataMenu.NAME_WIDTH);
 
-        pane.widthProperty().addListener((obs, oldVal, newVal) -> {
-            hbox.setPrefWidth(pane.getWidth());
-       });
-
-        name.setMinWidth(nameWidth);
-        hbox.getChildren().add(name);
-
-        userEntry.setMinWidth(dropdownWidth);
         HBox.setHgrow(userEntry, Priority.ALWAYS);
 
-        userEntry.setMinHeight(dropdownHeight);
-        userEntry.setPrefHeight(dropdownHeight);
-        userEntry.setMaxHeight(dropdownMaxHeight);
-        
+        name.getStyleClass().add("data-menu-label");
+        userEntry.getStyleClass().add("data-menu-combobox");
 
-        hbox.getChildren().add(userEntry);
+        getChildren().addAll(name, userEntry);
 
     }
 

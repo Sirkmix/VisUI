@@ -110,6 +110,7 @@ public class WidgetCreatorPanel extends Pane {
 
         mainVBox.setPadding(new Insets(2*SideBar.MAIN_VBOX_PADDING));
         dataMenuVBox.setPadding(new Insets(2*SideBar.MAIN_VBOX_PADDING));
+        dataMenuVBox.setFillWidth(true);
 
         buttonHBox.getStyleClass().add("transparentBox");
 
@@ -129,7 +130,6 @@ public class WidgetCreatorPanel extends Pane {
         Model.getWidgetToView().setDataMenu();
 
         Model.getWidgetToView().setPreviewMode(true);
-        //Group widgetHolder = new Group(Model.getWidgetToView().asPane());
 
         int n = mainVBox.getChildren().size();
         mainVBox.getChildren().add(n - 1, Model.getWidgetToView().asPane());
@@ -148,9 +148,12 @@ public class WidgetCreatorPanel extends Pane {
     }
 
     public void setSize(){
+        System.out.println("si tu me voit, c'est qu'il faut venir résoudre un bug de redimensionnement de la fenetre (quand on config un widget), je suis dans WidgetCreatorPanel ligne 151");
 
         
         // A CHANGER   !!!!!!!
+
+        /* 
         for (var datamenu : dataMenuVBox.getChildren()) {
 
             if (datamenu instanceof Pane pane) {
@@ -160,14 +163,14 @@ public class WidgetCreatorPanel extends Pane {
                 
 
                 if (userData instanceof GroupDataMenu) {
-                    ((GroupDataMenu)userData).setWidth( dataMenuVBox.getWidth() - 2*DefaultDataMenu.border );
+                    ((GroupDataMenu)userData).setWidth( dataMenuVBox.getWidth() - 2*DefaultDataMenu.INDENT );
                 }else{
 
                     DefaultDataMenu menu = (DefaultDataMenu) datamenu.getUserData();
-                    menu.setWidth( dataMenuVBox.getWidth() - 2*DefaultDataMenu.border );
+                    menu.setWidth( dataMenuVBox.getWidth() - 2*DefaultDataMenu.INDENT );
                 }
             }
-        }
+        }*/
         
     }
 
@@ -187,12 +190,32 @@ public class WidgetCreatorPanel extends Pane {
     }
 
     public void addDataMenu( DefaultDataMenu d){
-        dataMenuVBox.getChildren().add( d.asPane() );
+        dataMenuVBox.getChildren().add( d );
         Model.addToDataMenuList(d);
     }
 
     public VBox getWidgetVBox(){
         return mainVBox;
+    }
+
+
+    public void setWidgetTypeToConfigure( Class<? extends Widget> type ){
+        if( Model.getWidgetToView().getClass() != type ){
+
+            Model.changeWidgetType(type);
+
+            Model.getWidgetToView().setPreviewMode(true);
+            Model.getWidgetToView().setWidget(Selector.getSelectionCell());
+
+            int n = mainVBox.getChildren().size();
+            mainVBox.getChildren().set(n - 1, Model.getWidgetToView().asPane());
+
+            configureWidgetTypeLabel.setText( "Configure " + Model.getWidgetToView().getClass().getSimpleName() );
+
+            Model.getWidgetToView().setDataMenu();
+
+            setSize();
+        }
     }
 
     public void addPreviewToGrid(){

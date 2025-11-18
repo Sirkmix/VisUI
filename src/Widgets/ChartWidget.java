@@ -268,16 +268,12 @@ public class ChartWidget extends Widget implements hasAnimation{
         Model.getWidgetCreatorPanel().addDataMenu( DataSetGroup );
         setDataSet();
 
-        GroupDataMenu KeyGroup = new GroupDataMenu();
-        KeyGroup.setName("Key");
-        KeyGroup.setUID("KeyGroup");
-        Model.getWidgetCreatorPanel().addDataMenu( KeyGroup );
 
         DropdownDataMenu keyDropdown = new DropdownDataMenu();
         keyDropdown.setName("key style");
         keyDropdown.addItem("key + last data");
         keyDropdown.addItem("key only");
-        KeyGroup.addDataMenu(keyDropdown);
+        Model.getWidgetCreatorPanel().addDataMenu( keyDropdown );
 
         //Model.printDataMenuList();
 

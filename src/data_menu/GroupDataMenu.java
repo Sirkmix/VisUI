@@ -3,6 +3,9 @@ package data_menu;
 import java.util.ArrayList;
 
 import Model.Debug;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
@@ -26,29 +29,21 @@ public class GroupDataMenu extends DefaultDataMenu{
 
         titledPane = new TitledPane("",vbox);
         titledPane.setExpanded(false);
-        pane.getChildren().add(titledPane);
+        getChildren().add(titledPane);
 
 
-        vbox.setPadding(new Insets(2,0,2,0));
-        pane.widthProperty().addListener((obs, oldVal, newVal) -> {
+        vbox.setPadding(new Insets(5,5,5,5));
 
-            vbox.setMaxWidth(pane.getWidth() - 2*DefaultDataMenu.border);
-            titledPane.setMaxWidth(pane.getWidth() - 2*DefaultDataMenu.border);
-
-
-            for( int i = 0 ; i < dataMenuList.size() ; i++){
-
-                dataMenuList.get(i).setWidth(pane.getWidth() - 2*DefaultDataMenu.border );
-            }
-
-       });
-
+        titledPane.getStyleClass().add("data-menu-titledpane");
 
         vbox.setSpacing(2);
-        
 
-        pane.setStyle("-fx-background-color: transparent; -fx-border-color: transparent; -fx-background-radius: 0 0 0 0; -fx-border-radius: 0 0 0 0;");
+        titledPane.setMaxWidth(Double.MAX_VALUE);
+        titledPane.setPrefWidth(Region.USE_COMPUTED_SIZE);
+        HBox.setHgrow(titledPane, Priority.ALWAYS);
 
+        vbox.setMaxWidth(Double.MAX_VALUE);
+        VBox.setVgrow(vbox, Priority.ALWAYS);
     }
 
     public void addDataMenu( DefaultDataMenu dataMenu){
@@ -60,12 +55,14 @@ public class GroupDataMenu extends DefaultDataMenu{
             Separator separator = new Separator();
             separator.prefWidthProperty().bind(vbox.widthProperty());
             separator.setOrientation(Orientation.HORIZONTAL);
+            separator.getStyleClass().add("data-menu-separator");
+
             vbox.getChildren().add(separator);
         }
 
         
 
-        vbox.getChildren().add(dataMenu.asPane().getChildren().get(0));
+        vbox.getChildren().add(dataMenu);
     }
 
     public void removeLastDataMenu(){
@@ -102,26 +99,6 @@ public class GroupDataMenu extends DefaultDataMenu{
         }
 
         return null;
-    }
-
-    @Override
-    public void setWidth(double w) {
-        super.setWidth(w); 
-
-        
-        vbox.setPrefWidth( w - 2*DefaultDataMenu.border );
-        vbox.setMinWidth( w - 2*DefaultDataMenu.border );
-        vbox.setMaxWidth( w - 2*DefaultDataMenu.border );
-
-        titledPane.setPrefWidth( w );
-        titledPane.setMinWidth( w );
-        titledPane.setMaxWidth( w );
-        
-
-        // Ppropagate to other datamenu
-        for (DefaultDataMenu dm : dataMenuList) {
-            dm.setWidth( w - 2*DefaultDataMenu.border );
-        }
     }
 
 }

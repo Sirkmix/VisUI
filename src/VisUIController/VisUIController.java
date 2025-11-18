@@ -241,6 +241,8 @@ public class VisUIController {
 
             selectorPane.setVisible(true);
             Selector.setSelectorColor(mode);
+
+            Model.resetWidgetToView();
         }
 
 

@@ -292,7 +292,7 @@ public class Selector {
 
 
             if( Model.getCurrentMode() == Model.Mode.Add && selectionIsOK ){
-                WidgetCreatorPanel widgetCreatorPanel = new WidgetCreatorPanel();
+                WidgetCreatorPanel widgetCreatorPanel = new WidgetCreatorPanel(false);
                 widgetCreatorPanel.setPreviewSize(CellSelection);
 
                 StackPane stack = Model.getStackPane();

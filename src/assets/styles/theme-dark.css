@@ -11,19 +11,31 @@
 
 
 Pane {
-    -fx-background-color: #25272C;
+    -fx-background-color: transparent;
 }
 
 HBox {
-    -fx-background-color: #25272C;
+    -fx-background-color: transparent;
 }
 
 VBox {
-    -fx-background-color: #25272C;
+    -fx-background-color: transparent;
 }
 
 GridPane{
-    /*-fx-background-color: #131416; */
+    -fx-background-color: transparent;
+}
+
+.default-pane{
+    -fx-background-color: #25272C;
+}
+.default-hbox{
+    -fx-background-color: #25272C;
+}
+.default-vbox{
+    -fx-background-color: #25272C;
+}
+.default-gridpane{
     -fx-background-color: #25272C;
 }
 
@@ -35,7 +47,7 @@ ScrollPane .viewport {
 }
 
 SplitPane {
-    -fx-background-color: #25272C;
+        -fx-background-color: #25272C;
 }
 .split-pane-divider {
     -fx-background-color: #1C1E21;
@@ -125,6 +137,8 @@ Label{
     -fx-background-color: #1C1E21;      /* Fond sombre pour le contenu */
     -fx-background-radius: 10px;        /* Coins arrondis pour le contenu */
 }
+
+
 
 
 
@@ -236,16 +250,115 @@ ScrollPane > .corner {
 
  /* DATA MENU */
 
- .paneDataMenu{
-    -fx-background-color: #1e2024; -fx-border-color: #ff0000;
+.data-menu {
+    -fx-background-color: #1e2024;
+    -fx-border-color: #000000;
     -fx-background-radius: 0 0 0 0;
     -fx-border-radius: 0 0 0 0;
+    -fx-padding: 5;
+}
+
+.data-menu-label {
+    -fx-background-color: transparent;
+    -fx-text-fill: #DDDDDD;
+    -fx-font-size: 12px;
+    -fx-padding: 4 6 4 6;
+}
+
+.data-menu-textfield {
+    -fx-background-color: #25272C;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-border-color: #000000;
+    -fx-border-width: 1;
+    -fx-padding: 4 6 4 6;
+}
+
+.data-menu-textfield:focused {
+    -fx-text-fill: #ff7a4a;
+}
+
+.data-menu-spinner > .text-field{
+    -fx-background-color: #25272C;
+    -fx-border-color: #000000;
+    -fx-text-fill: white;
+}
+
+.data-menu-spinner .increment-arrow-button,
+.data-menu-spinner .decrement-arrow-button{
+    -fx-background-color: #25272C;
+    -fx-border-color: #000000;
+}
+
+.data-menu-spinner:focused,
+.data-menu-spinner:contains-focus {
+    -fx-background-color: #ff7a4a;
+}
+
+
+.data-menu-combobox{
+    -fx-background-color: #25272C;
+    -fx-border-color: #000000;
+}
+
+.data-menu-combobox .list-cell{
+    -fx-background-color: #25272C;
+    -fx-text-fill: white;
+}
+
+.data-menu-combobox .list-view{
+    -fx-background-color: #000000;
+}
+
+.data-menu-combobox .list-cell:hover{
+    -fx-background-color: #1e2024;
+    -fx-text-fill: #ff7a4a;
+}
+
+
+.data-menu-titledpane{
+    -fx-background-color: #25272C;
+    -fx-border-color: #000000;
+    -fx-text-fill: white;
+}
+
+.data-menu-titledpane > .title{
+    -fx-background-color: #1e2024;
+    -fx-border-color: #000000;
+    -fx-text-fill: white;
+}
+
+.data-menu-titledpane > *.content {
+    -fx-background-color: #25272C;
+    -fx-border-color: #000000;
+    -fx-text-fill: white;
+}
+
+
+.data-menu-separator:horizontal .line {
+    -fx-border-color: #18191C;
+    -fx-border-width: 0 0 1 0;
+}
+
+.data-menu-separator:vertical .line {
+    -fx-border-color: #18191C;
+    -fx-border-width: 0 0 1 0;
 }
 
 
  /* ----------------------------------------- */
 
 
+/* LINE CHART */
 
+.chart {
+    -fx-background-color: #3e4657;
+}
+.chart-plot-background{
+    -fx-background-color: #424242;
+}
+
+ /* ----------------------------------------- */
 
 

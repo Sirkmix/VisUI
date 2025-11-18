@@ -18,47 +18,27 @@ public class SpinnerDataMenu extends DefaultDataMenu{
 
     Spinner userEntry = new Spinner();
     
-    HBox hbox = new HBox();
 
-    int nameWidth = 300;
-
-    int titledPaneWidth = 200;
-    int titledPaneHeight = 25;
-
-    int defaultMin = 0;
-    int defaultMax = 100;
-    int defaultInitialValue = 0;
-    int defaultIncrement = 1;
+    private static final int DEFAULT_MIN = 0;
+    private static final int DEFAULT_MAX = 100;
+    private static final int DEFAULT_INITIAL_VALUE = 0;
+    private static final int DEFAULT_INCREMENT = 1;
 
     
     public SpinnerDataMenu(){
 
         type = "Spinner";
 
-        setIntegerValueFactory( new SpinnerValueFactory.IntegerSpinnerValueFactory( defaultMin , defaultMax, defaultInitialValue,defaultIncrement) );
+        setIntegerValueFactory( new SpinnerValueFactory.IntegerSpinnerValueFactory( DEFAULT_MIN , DEFAULT_MAX, DEFAULT_INITIAL_VALUE,DEFAULT_INCREMENT) );
 
-        pane.getChildren().add(hbox);
-        hbox.setPadding(new Insets(5,10,2,10));
-        hbox.setSpacing(10);
-        hbox.setStyle("-fx-background-color: transparent; -fx-border-color: transparent; -fx-background-radius: 0 0 0 0; -fx-border-radius: 0 0 0 0;");
-        HBox.setHgrow(hbox, Priority.ALWAYS);
+        name.setMinWidth(DefaultDataMenu.NAME_WIDTH);
 
-        pane.widthProperty().addListener((obs, oldVal, newVal) -> {
-            hbox.setPrefWidth(pane.getWidth());
-       });
-
-        name.setMinWidth(nameWidth);
-        hbox.getChildren().add(name);
-
-        
-        userEntry.setMinWidth(titledPaneWidth);
         HBox.setHgrow(userEntry, Priority.ALWAYS);
 
-        userEntry.setMinHeight(titledPaneHeight);
-        userEntry.setPrefHeight(titledPaneHeight);
-        userEntry.setMaxHeight(titledPaneHeight);
+        name.getStyleClass().add("data-menu-label");
+        userEntry.getStyleClass().add("data-menu-spinner");
 
-        hbox.getChildren().add(userEntry);
+        getChildren().addAll(name, userEntry);
 
     }
 

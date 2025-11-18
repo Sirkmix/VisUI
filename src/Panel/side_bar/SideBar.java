@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import Model.Model;
+import Widgets.ChartWidget;
 
 public class SideBar extends VBox {
 
@@ -90,6 +91,9 @@ public class SideBar extends VBox {
         SideBarSubItem i21 = new SideBarSubItem("Line chart");
         i21.setOnMouseClicked(event -> {
             Model.getVisUIController().setMode(Model.Mode.Add);
+
+            Model.changeWidgetType(ChartWidget.class);
+
             event.consume();
         });
         SideBarSubItem i22 = new SideBarSubItem("Bar chart");

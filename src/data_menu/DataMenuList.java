@@ -9,6 +9,9 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
+
+/* not fonctionnal */
+
 public class DataMenuList {
     
     Pane pane;
@@ -80,7 +83,7 @@ public class DataMenuList {
 
     public void addDataMenu( DefaultDataMenu d ){
         dataMenuList.add(d);
-        dataMenuVBox.getChildren().add(d.asPane());
+        dataMenuVBox.getChildren().add(d);
     }
 
     DefaultDataMenu getByUID( String uid ){

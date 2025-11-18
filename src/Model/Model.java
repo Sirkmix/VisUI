@@ -18,6 +18,7 @@ import javafx.collections.FXCollections;
 
 import javax.swing.text.View;
 
+import Widgets.ChartWidget;
 import Widgets.Widget;
 import Widgets.WidgetsBehavior.hasAnimation;
 import javafx.animation.AnimationTimer;

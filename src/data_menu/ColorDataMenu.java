@@ -31,63 +31,54 @@ public class ColorDataMenu extends DefaultDataMenu{
 
     Separator separator = new Separator();
 
-    Rectangle rectangle = new Rectangle();
+    Rectangle colorPreviewRectangle = new Rectangle();
     
-    HBox hbox = new HBox();
 
-    int nameWidth = 140;
+    private static final int NAME_WIDTH = 140;
 
-    int textFieldHexWidth = 60;
-    int textFieldColorWidth = 50;
+    private static final int HEX_TEXTFIELD_WIDTH = 60;
+    private static final int COLOR_TEXTFIELD_WIDTH = 50;
 
-    int textFieldHeight = 25;
+    private static final int COLOR_PREVIEW_SIZE = 25;
+
 
     public ColorDataMenu(){
 
         type = "Color";
 
-        pane.getChildren().add(hbox);
-        hbox.setPadding(new Insets(5,10,2,10));
-        hbox.setSpacing(10);
-        hbox.setStyle("-fx-background-color: transparent; -fx-border-color: transparent; -fx-background-radius: 0 0 0 0; -fx-border-radius: 0 0 0 0;");
-        HBox.setHgrow(hbox, Priority.ALWAYS);
 
-        pane.widthProperty().addListener((obs, oldVal, newVal) -> {
-            hbox.setPrefWidth(pane.getWidth());
-       });
-
-        name.setMinWidth(nameWidth);
-        hbox.getChildren().add(name);
+        name.setMinWidth(NAME_WIDTH);
 
         redLabel.setText("R");
         greenLabel.setText("G");
         blueLabel.setText("B");
 
-        userEntryLabel.setMinWidth(textFieldHexWidth);
+        userEntryLabel.setMinWidth(HEX_TEXTFIELD_WIDTH);
 
-        setSize(userEntryRed, textFieldColorWidth, textFieldHeight);
-        setSize(userEntryGreen, textFieldColorWidth, textFieldHeight);
-        setSize(userEntryBlue, textFieldColorWidth, textFieldHeight);
+        setSize(userEntryRed, COLOR_TEXTFIELD_WIDTH);
+        setSize(userEntryGreen, COLOR_TEXTFIELD_WIDTH);
+        setSize(userEntryBlue, COLOR_TEXTFIELD_WIDTH);
 
         separator.setOrientation(Orientation.VERTICAL);
 
-        rectangle.setWidth(textFieldHeight);
-        rectangle.setHeight(textFieldHeight);
+        colorPreviewRectangle.setWidth(COLOR_PREVIEW_SIZE);
+        colorPreviewRectangle.setHeight(COLOR_PREVIEW_SIZE);
 
         // default color
-        setColor( Color.rgb(255,0,255));
+        setColor( Color.rgb(255,255,255));
         setColorHexLabel();
 
 
-        hbox.getChildren().add(rectangle);
-        hbox.getChildren().add(userEntryLabel);
-        hbox.getChildren().add(separator);
-        hbox.getChildren().add(redLabel);
-        hbox.getChildren().add(userEntryRed);
-        hbox.getChildren().add(greenLabel);
-        hbox.getChildren().add(userEntryGreen);
-        hbox.getChildren().add(blueLabel);
-        hbox.getChildren().add(userEntryBlue);
+        getChildren().add(name);
+        getChildren().add(colorPreviewRectangle);
+        getChildren().add(userEntryLabel);
+        getChildren().add(separator);
+        getChildren().add(redLabel);
+        getChildren().add(userEntryRed);
+        getChildren().add(greenLabel);
+        getChildren().add(userEntryGreen);
+        getChildren().add(blueLabel);
+        getChildren().add(userEntryBlue);
 
 
 
@@ -128,14 +119,10 @@ public class ColorDataMenu extends DefaultDataMenu{
         name.setText(s);
     }
 
-    public void setSize( TextField t , int w, int h){
+    public void setSize( TextField t , int w){
         t.setMinWidth(w);
         t.setPrefWidth(w);
         t.setMaxWidth(w);
-
-        t.setMinHeight(h);
-        t.setPrefHeight(h);
-        t.setMaxHeight(h);
     }
 
     public void setColor( Color c){
@@ -184,9 +171,9 @@ public class ColorDataMenu extends DefaultDataMenu{
     }
 
     public void setColorRectangle( Color c){
-        rectangle.setFill(c);
-        rectangle.setStrokeWidth(2);
-        rectangle.setStroke(Color.rgb(0,0,0));
+        colorPreviewRectangle.setFill(c);
+        colorPreviewRectangle.setStrokeWidth(2);
+        colorPreviewRectangle.setStroke(Color.rgb(0,0,0));
     }
 
     public Label getUserEntry(){

@@ -57,7 +57,7 @@ public class TableViewDataMenu<T> extends DefaultDataMenu{
 
     ComboBox<T> userEntry;
 
-    int userEntryMinWidth = 300;
+    int userEntryMinWidth = 200;
 
     TitledPane titledPane;
 
@@ -75,24 +75,25 @@ public class TableViewDataMenu<T> extends DefaultDataMenu{
     public TableViewDataMenu(){
         tableView.setEditable(true);
 
+        tableView.setColumnResizePolicy(TableView.UNCONSTRAINED_RESIZE_POLICY); 
+
         type = "TableView";
 
         // set header
         titledHeader.setSpacing(10);
-        titledHeader.setStyle("-fx-background-color: transparent;");
         titledHeader.setAlignment(Pos.CENTER_LEFT);
+
+        name.setMinWidth(nameWidth);
+
+        userEntry = new ComboBox<>();
+        userEntry.setVisible(false);
+        userEntry.setMinWidth(userEntryMinWidth);
 
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
-        name.setMinWidth(nameWidth);
-        userEntry = new ComboBox<>();
+
+        titledHeader.getChildren().addAll(name, spacer, userEntry);
         HBox.setHgrow(userEntry, Priority.ALWAYS);
-        userEntry.setVisible(false);
-        userEntry.setMinWidth(userEntryMinWidth);
-        Region spacerExtend = new Region();
-        HBox.setHgrow(spacerExtend, Priority.ALWAYS);
-        spacerExtend.setPrefWidth(400);
-        titledHeader.getChildren().addAll(name, spacer,userEntry,spacerExtend);
 
 
         // tableview
@@ -101,13 +102,14 @@ public class TableViewDataMenu<T> extends DefaultDataMenu{
         titledPane = new TitledPane("",vbox);
         titledPane.setExpanded(false);
         titledPane.setGraphic(titledHeader);
-        pane.getChildren().add(titledPane);
+        getChildren().add(titledPane);
+
+        HBox.setHgrow(titledPane, Priority.ALWAYS);
 
         vbox.setPadding(new Insets(0,0,0,0));
-        pane.widthProperty().addListener((obs, oldVal, newVal) -> {
-            vbox.setPrefWidth(pane.getWidth());
-            titledPane.setPrefWidth(pane.getWidth());
-        });
+
+        vbox.setMaxWidth(Double.MAX_VALUE);
+        VBox.setVgrow(vbox, Priority.ALWAYS);
 
         // --- add new line
         Button addLine = new Button("Add");
@@ -122,7 +124,20 @@ public class TableViewDataMenu<T> extends DefaultDataMenu{
             }
         });
 
-        vbox.getChildren().addAll(tableView, addLine);
+        ScrollPane scrollPane = new ScrollPane(tableView);
+        scrollPane.setFitToWidth(true); 
+        scrollPane.setPannable(false);
+        scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+
+        scrollPane.setMaxWidth(Double.MAX_VALUE);
+        VBox.setVgrow(scrollPane, Priority.ALWAYS);
+
+        tableView.setColumnResizePolicy(TableView.UNCONSTRAINED_RESIZE_POLICY);
+        tableView.setPrefWidth(Region.USE_COMPUTED_SIZE);
+        tableView.setMinWidth(Region.USE_PREF_SIZE);
+
+        vbox.getChildren().addAll(scrollPane, addLine);
     }
 
 
@@ -468,31 +483,13 @@ public class TableViewDataMenu<T> extends DefaultDataMenu{
         for (TableColumn<T, ?> column : tableView.getColumns()) {
             String columnName = column.getText();
             if (columnName != null && columnName.equalsIgnoreCase(capitalize(field))) {
-                column.setMinWidth(width);
                 column.setPrefWidth(width);
-                column.setMaxWidth(width);
+                column.setMinWidth(30); 
+                column.setMaxWidth(Double.MAX_VALUE);
                 break;
             }
         }
     }
 
-    public void setWidth( double w){
-        super.setWidth(w);
-
-        titledPane.setMinWidth(w);
-        titledPane.setPrefWidth(w);
-        titledPane.setMaxWidth(w);
-
-        if (titledPane.getContent() instanceof VBox vbox) {
-            vbox.setMinWidth( w - 2*DefaultDataMenu.border );
-            vbox.setPrefWidth( w - 2*DefaultDataMenu.border );
-            vbox.setMaxWidth( w - 2*DefaultDataMenu.border );
-        }
-
-        tableView.setMinWidth( w - 2*DefaultDataMenu.border );
-        tableView.setPrefWidth( w - 2*DefaultDataMenu.border );
-        tableView.setMaxWidth( w - 2*DefaultDataMenu.border );
-        
-    }
     
 }

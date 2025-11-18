@@ -4,67 +4,39 @@ import Model.Debug;
 import javafx.geometry.Insets;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.Priority;
 
-public class DefaultDataMenu {
+public class DefaultDataMenu extends HBox {
 
-    public static int border = 10;
+    protected String type = "null";
 
-    String type = "null";
+    protected String UID = "none";
 
-    String UID = "none";
+    protected boolean OK = true;
 
-    boolean OK = true;
 
-    int minHeight = 35;
+    public static final int INDENT = 10;
+    private static final int MIN_HEIGHT = 35;
 
-    Pane pane;
+
+    protected static final int NAME_WIDTH = 300;
 
 
     public DefaultDataMenu(){
+        getStyleClass().add("data-menu");
+        setMinHeight(MIN_HEIGHT);
 
-        pane = new Pane();
+        setMaxWidth(Double.MAX_VALUE);
+        HBox.setHgrow(this, Priority.ALWAYS);
 
-        //pane.getStylesheets().add(getClass().getResource("DataMenu.css").toExternalForm());
-
-        pane.setStyle("-fx-background-color: #ff0000; -fx-border-color: #000000; -fx-background-radius: 0 0 0 0; -fx-border-radius: 0 0 0 0;");
-
-        //pane.getStyleClass().add("paneDataMenu");
-
-        pane.setUserData(this);
-
-        pane.setMinHeight(minHeight);
-
+        setFillHeight(true);
     }
 
 
-    public Pane asPane() {
-        return pane ;
-    }
 
-    public void setWidth( double w){
-        pane.setMinWidth(w);
-        pane.setPrefWidth(w);
-        pane.setMaxWidth(w);
-    }
-
-    public DefaultDataMenu asDataMenu(){
-        return this;
-    }
-
-    public String getType(){
-        return type;
-    }
-
-    public String getUID(){
-        return UID;
-    }
-
-    public void setUID(String id){
-        UID = id;
-    }
-
-    public boolean isOK(){
-        return OK;
-    }
+    public String getType() { return type; }
+    public String getUID() { return UID; }
+    public void setUID(String id) { UID = id; }
+    public boolean isOK() { return OK; }
     
 }

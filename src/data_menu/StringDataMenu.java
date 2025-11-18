@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
@@ -15,49 +16,30 @@ import javafx.scene.input.KeyCode;
 
 public class StringDataMenu extends DefaultDataMenu{
 
-    Label name = new Label();
+    private Label name = new Label();
 
-    TextField userEntry = new TextField();
+    private TextField userEntry = new TextField();
     
-    HBox hbox = new HBox();
 
-    int nameWidth = 300;
-
-    int textFieldWidth = 200;
-    int textFieldHeight = 25;
-
-
-    TextFlow textFlow = new TextFlow();
-    TextField hiddenInput = new TextField();
 
     
     public StringDataMenu(){
 
         type = "String";
 
-        //pane.getChildren().add(hbox);
-        hbox.setPadding(new Insets(5,10,2,10));
-        hbox.setSpacing(10);
-        hbox.setStyle("-fx-background-color: transparent; -fx-border-color: transparent; -fx-background-radius: 0 0 0 0; -fx-border-radius: 0 0 0 0;");
-        HBox.setHgrow(hbox, Priority.ALWAYS);
 
-        pane.widthProperty().addListener((obs, oldVal, newVal) -> {
-            hbox.setPrefWidth(pane.getWidth());
-       });
+        setSpacing(10);
+        setPadding(new Insets(5,10,2,10));
 
-        name.setMinWidth(nameWidth);
-        hbox.getChildren().add(name);
-        
+        name.setMinWidth(DefaultDataMenu.NAME_WIDTH);
 
-        userEntry.setMinWidth(textFieldWidth);
-        userEntry.setPrefWidth(textFieldWidth);
+
         HBox.setHgrow(userEntry, Priority.ALWAYS);
 
-        userEntry.setMinHeight(textFieldHeight);
-        userEntry.setPrefHeight(textFieldHeight);
-        userEntry.setMaxHeight(textFieldHeight);
+        name.getStyleClass().add("data-menu-label");
+        userEntry.getStyleClass().add("data-menu-textfield");
 
-        hbox.getChildren().add(userEntry);
+        getChildren().addAll(name, userEntry);
     }
 
     public void setName(String s){

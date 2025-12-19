@@ -57,6 +57,7 @@ public class Widget {
     VBox vbox;
 
     Pane titlePane;
+    protected Pane contentPane;
 
     Label titleLabel;
 
@@ -110,38 +111,37 @@ public class Widget {
         this.pane.setMinHeight(minSize);
 
         this.pane.setUserData(this);
+        pane.setId("Widget");
 
 
-        this.vbox = new VBox();
-        this.pane.getChildren().add(vbox);
+        vbox = new VBox();
+        vbox.getStyleClass().add("widgetMainBox");
+        pane.getChildren().add(vbox);
 
-        this.titlePane = new Pane();
-        this.titlePane.setMinWidth(minSize);
-        this.titlePane.setMinHeight(titleHeight);
-        this.titlePane.setMaxHeight(titleHeight);
-        
-        this.vbox.getChildren().add(titlePane);
+        // title
+        titlePane = new Pane();
+        titlePane.setMinHeight(titleHeight);
+        titlePane.setMaxHeight(titleHeight);
+        vbox.getChildren().add(titlePane);
+
+        // content
+        contentPane = new Pane();
+        VBox.setVgrow(contentPane, Priority.ALWAYS); 
+        vbox.getChildren().add(contentPane);
 
         //this.titlePane.setTranslateX( -1 );
         //this.titlePane.setTranslateY( -1 );
 
         this.titleLabel = new Label();
+        titleLabel.getStyleClass().add("widgetTitleLabel");
         this.titleLabel.setPadding(new Insets(2, 0, 0, 8));
         this.titlePane.getChildren().add(titleLabel);
         this.titleLabel.textProperty().bind(this.name);
 
 
-        this.pane.widthProperty().addListener((obs, oldVal, newVal) -> {
-            this.titlePane.setPrefWidth(this.pane.getWidth());
-            this.vbox.setPrefWidth(this.pane.getWidth());
-        });
+        this.titlePane.prefWidthProperty().bind(pane.prefWidthProperty());
+        this.vbox.prefWidthProperty().bind(pane.prefWidthProperty());
        
-        this.pane.heightProperty().addListener((obs, oldVal, newVal) -> {
-            this.titlePane.setPrefWidth(this.pane.getWidth());
-            this.vbox.setPrefWidth(this.pane.getWidth());
-        });
-
-        updateStyle();
     }
 
     public Widget(){
@@ -162,45 +162,29 @@ public class Widget {
 
     public void initialize(){}
 
-    public void updateStyle(){
 
-        String s = "-fx-background-color: #" + paneBackgroundColor
-            + ";-fx-border-color: #" + paneBorderColor
-            + ";-fx-background-radius: 0 0 0 0; -fx-border-radius: 0 0 0 0;";
-
-        pane.setStyle(s);
-        titlePane.setStyle(s);
-
-        s = "-fx-font-size: " + titleTextSize + "; -fx-text-fill: #" + textColor;
-        titleLabel.setStyle(s);
-    }
-
-    public void setWidget( int selection[] ){
-
+    public void setWidget(int[] selection) {
         dimension = selection.clone();
-
+    
         double width = selection[2] * Model.getCellSize() - Model.getCellGap();
         double height = selection[3] * Model.getCellSize() - Model.getCellGap();
-
+    
         if (!isPreviewMode) {
-            pane.setPrefWidth(width);
-            pane.setPrefHeight(height);
-            pane.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
-            pane.setMinSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
+            pane.setPrefSize(width, height);
+            pane.setMaxSize(width, height);
         } else {
-            //Debug.print( Model.getWidgetCreatorPanel().getWidgetVBox().getWidth() ); = 0
             int maxWidth = 740;
             int maxHeight = 480;
-
-            if( width > maxWidth){
-                pane.setPrefWidth(maxWidth);
-                pane.setMaxWidth(maxWidth);
-            }
-            if( height > maxHeight){
-                pane.setPrefHeight(maxHeight);
-                pane.setMaxHeight(maxHeight);
-            }
+            pane.setPrefWidth(Math.min(width, maxWidth));
+            pane.setPrefHeight(Math.min(height, maxHeight));
+            pane.setMaxWidth(Math.min(width, maxWidth));
+            pane.setMaxHeight(Math.min(height, maxHeight));
         }
+    
+        vbox.prefWidthProperty().bind(pane.widthProperty());
+        vbox.prefHeightProperty().bind(pane.heightProperty());
+    
+        titlePane.prefWidthProperty().bind(pane.widthProperty());
     }
 
     public void addToGrid(){

@@ -31,9 +31,18 @@ public class GroupDataMenu extends DefaultDataMenu{
         titledPane.setExpanded(false);
         getChildren().add(titledPane);
 
+        titledPane.skinProperty().addListener((obs, oldSkin, newSkin) -> {
+            Region title = (Region) titledPane.lookup(".title");
+            if (title != null) {
+                title.setMinHeight(DefaultDataMenu.MIN_HEIGHT);
+                title.setPrefHeight(DefaultDataMenu.MIN_HEIGHT);
+            }
+        });
+
 
         vbox.setPadding(new Insets(5,5,5,5));
 
+        getStyleClass().add("child-data-menu");
         titledPane.getStyleClass().add("data-menu-titledpane");
 
         vbox.setSpacing(2);
@@ -47,20 +56,19 @@ public class GroupDataMenu extends DefaultDataMenu{
     }
 
     public void addDataMenu( DefaultDataMenu dataMenu){
-
         
         dataMenuList.add(dataMenu);
+        dataMenu.getStyleClass().add("child-data-menu");
 
         if( dataMenuList.size() > 1 ){
             Separator separator = new Separator();
             separator.prefWidthProperty().bind(vbox.widthProperty());
             separator.setOrientation(Orientation.HORIZONTAL);
+            separator.setPadding(new Insets(0,0,5,0));
             separator.getStyleClass().add("data-menu-separator");
 
             vbox.getChildren().add(separator);
         }
-
-        
 
         vbox.getChildren().add(dataMenu);
     }

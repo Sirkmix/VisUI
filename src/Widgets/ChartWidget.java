@@ -47,6 +47,7 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.geometry.Insets;
 import javafx.scene.Node;
 
 public class ChartWidget extends Widget implements hasAnimation{
@@ -102,7 +103,7 @@ public class ChartWidget extends Widget implements hasAnimation{
         this.yAxis = new NumberAxis();
 
         this.xAxis.setAutoRanging(false);
-        this.xAxis.setLabel("Time (s)");
+        //this.xAxis.setLabel("Time (s)");
 
         SimpleDateFormat timeFormat = new SimpleDateFormat("HH:mm:ss");
 
@@ -124,6 +125,7 @@ public class ChartWidget extends Widget implements hasAnimation{
         this.chart.setCreateSymbols(false);
         this.chart.setAnimated(false);
         this.chart.setMinSize(0, 0);
+        this.chart.setPadding(new Insets(0, 20, 0, 0));
 
 
         this.ChartVBox = new VBox();
@@ -313,15 +315,26 @@ public class ChartWidget extends Widget implements hasAnimation{
             for( int i = 0 ; i < nToShow ; i++ ){
                 if( i+1 > nActual || nActual != nShow ){
 
-                    XYChart.Series<Number, Number> series = new XYChart.Series<>(); // not used if widgetExist = true
-                    if(!widgetExist){
-                        series.setName("Data set "+(i+1));
+                    XYChart.Series<Number, Number> series;
+
+                    if (!widgetExist) {
+                        series = new XYChart.Series<>();
+                        series.setName("Data set " + (i + 1));
                         SeriesList.add(series);
+
                         SeriesBinding binding = new SeriesBinding(series);
-                        binding.setTimeDataProperty( xTimeData );
+                        binding.setTimeDataProperty(xTimeData);
                         seriesBindings.add(binding);
-                        chart.getData().add(SeriesList.get(i));
+
+                        chart.getData().add(series);
+                    } else {
+                        SeriesBinding binding = seriesBindings.get(i);
+                        
+                        binding.setTimeDataProperty(xTimeData);
+
+                        series = SeriesList.get(i);
                     }
+
 
                     final int finalI = i; // to be used in lambda listener
 
@@ -395,6 +408,7 @@ public class ChartWidget extends Widget implements hasAnimation{
             style = style + "CHART_COLOR_" + (i+1) + ": " + Utils.toHexString( Model.getDefaultColor(i) ) + ";";
             
         }
+
 
 
         chart.setStyle(style);

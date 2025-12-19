@@ -11,6 +11,16 @@ Label{
     -fx-font-weight: bold;
 }
 
+.sideBarItemLabel{
+    -fx-font-size: 14;
+    -fx-font-weight: bold;
+}
+
+.widgetTitleLabel{
+    -fx-font-size: 18;
+    -fx-font-weight: bold;
+}
+
 .timerLabel{
     -fx-font-size: 24;
     -fx-font-weight: bold;

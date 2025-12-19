@@ -17,11 +17,13 @@ import javafx.event.EventHandler;
 import javafx.geometry.Insets;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Tab;
+import javafx.scene.effect.DropShadow;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.RowConstraints;
+import javafx.scene.paint.Color;
 
 public class VTab {
 
@@ -34,6 +36,8 @@ public class VTab {
     private StringProperty name = new SimpleStringProperty("");
     private IntegerProperty X = new SimpleIntegerProperty();
     private IntegerProperty Y = new SimpleIntegerProperty();
+
+    private final static int GRID_MINI_PANE_SIZE = 1;
 
     public VTab( String name , int x , int y){
 
@@ -175,8 +179,17 @@ public class VTab {
         
                 if (!exists) {
                     Pane p = new Pane();
-                    //p.setId("GridBackgroundPane");
-                    p.setId("paneInGrid");
+                    p.getStyleClass().add("paneInGrid");
+
+                    Pane pp = new Pane();
+                    pp.getStyleClass().add("miniPaneInGrid");
+
+                    pp.layoutXProperty().bind(p.widthProperty().subtract(pp.widthProperty()).divide(2));
+                    pp.layoutYProperty().bind(p.heightProperty().subtract(pp.heightProperty()).divide(2));
+                    pp.setPadding(new Insets(GRID_MINI_PANE_SIZE));
+
+                    p.getChildren().add(pp);
+
                     grid.add(p, col, row);
 
                 }
@@ -184,6 +197,10 @@ public class VTab {
         }
 
 
+    }
+
+    public void setStyle(){
+        // a faire pour changer de style selon le mode
     }
 
     public Tab asTab(){

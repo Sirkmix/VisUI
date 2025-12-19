@@ -137,11 +137,19 @@ public class Selector {
 
             selectionIsOK = true;
 
+
+
+            int col = (int) (x / Model.getCellSize());
+            int row = (int) (y / Model.getCellSize());
+            int colSpan = 1;
+            int rowSpan = 1;
+
             
             // get widget on mouse
             for (Node node : grid.getChildren()) {
 
-                if( node.getId() != "SelectorPane" && node.getId() != "paneInGrid" ){
+                if ( "Widget".equals(node.getId()) ) {
+
 
                     if( Utils.PointIsInPane(event.getX(),event.getY(),(Pane)node) ){
 
@@ -149,16 +157,23 @@ public class Selector {
                             selectionIsOK = false;
                         }
 
-                        x = Model.getCellSize() * GridPane.getColumnIndex(node);
-                        y = Model.getCellSize() * GridPane.getRowIndex(node);
+                        col = GridPane.getColumnIndex(node);
+                        row = GridPane.getRowIndex(node);
+                        colSpan = GridPane.getColumnSpan(node);
+                        rowSpan = GridPane.getRowSpan(node);
 
-                        sx = (int) (100*Math.ceil(node.getBoundsInParent().getWidth()/100));
-                        sy = (int) (100*Math.ceil(node.getBoundsInParent().getHeight()/100));
+                        Selector.getSelectionCell()[0] = col;
+                        Selector.getSelectionCell()[1] = row;
+                        Selector.getSelectionCell()[2] = colSpan;
+                        Selector.getSelectionCell()[3] = rowSpan;
 
-                        Selector.getSelectionCell()[0] = (int) x/100;
-                        Selector.getSelectionCell()[1] = (int) y/100;
-                        Selector.getSelectionCell()[2] = (int) sx/100;
-                        Selector.getSelectionCell()[3] = (int) sy/100;
+
+                        x = col;
+                        y = row;
+                        sx = colSpan * Model.getCellSize();
+                        sy = rowSpan * Model.getCellSize();
+
+
 
                         if( Model.getCurrentMode() == Model.Mode.Move ){
 
@@ -209,7 +224,7 @@ public class Selector {
             //System.out.println(x+"  "+y+"  "+sx+"  "+sy);
             
             Utils.setPaneSize(SelectorPane,sx-Model.getCellGap(),sy-Model.getCellGap());
-            grid.add(SelectorPane, (int) Math.floor(x/100) , (int) Math.floor(y/100) , (int) (sx/100) , (int) (sy/100) );
+            grid.add(SelectorPane, col , row , colSpan , rowSpan );
         }
     }
 
@@ -227,7 +242,7 @@ public class Selector {
                 GridPane grid = Model.getGrid();
                 for (Node node : grid.getChildren()) {
 
-                    if( node.getId() != "SelectorPane" && node.getId() != "paneInGrid" ){
+                    if ( "Widget".equals(node.getId()) ) {
                         if( Utils.PointIsInPane(event.getX(),event.getY(),(Pane)node) ){
                             Point2D localPoint = node.screenToLocal(event.getScreenX(), event.getScreenY());
 
@@ -292,8 +307,8 @@ public class Selector {
 
 
             if( Model.getCurrentMode() == Model.Mode.Add && selectionIsOK ){
-                WidgetCreatorPanel widgetCreatorPanel = new WidgetCreatorPanel(false);
-                widgetCreatorPanel.setPreviewSize(CellSelection);
+
+                Model.getWidgetToView().setWidget( CellSelection );
 
                 StackPane stack = Model.getStackPane();
 
@@ -307,7 +322,7 @@ public class Selector {
                     }
                 }
 
-                stack.getChildren().add(widgetCreatorPanel.asSplitPane());
+                stack.getChildren().add(Model.getWidgetCreatorPanel().asSplitPane());
                 stack.getChildren().get( stack.getChildren().size() - 1 ).toFront();
 
             }
@@ -318,7 +333,7 @@ public class Selector {
                 if( selectionIsOK ){
                     GridPane grid = Model.getGrid();
                     for (Node node : grid.getChildren()) {
-                        if( node.getId() != "SelectorPane" && node.getId() != "paneInGrid" ){
+                        if ( "Widget".equals(node.getId()) ) {
                             if( Utils.PointIsInPane(Selection[0],Selection[1],(Pane)node) ){
 
                                 // get dimension of selector : the new dimension for the widget
@@ -358,7 +373,7 @@ public class Selector {
                 for (Node node : new ArrayList<>(grid.getChildren())) {
                 //for (Node node : grid.getChildren()) {
 
-                    if( node.getId() != "SelectorPane" && node.getId() != "paneInGrid" ){
+                    if ( "Widget".equals(node.getId()) ) {
 
                         if( Utils.PointIsInPane(event.getX(),event.getY(),(Pane)node) ){
 
@@ -440,7 +455,7 @@ public class Selector {
 
             if( Model.getCurrentMode() == Model.Mode.Move ){
                 for (Node node : grid.getChildren()) {
-                    if( node.getId() != "SelectorPane" && node.getId() != "paneInGrid" ){
+                    if ( "Widget".equals(node.getId()) ) {
                         if( Utils.PointIsInPane(Selection[0],Selection[1],(Pane)node) ){
 
                             double dX = X - Selection[0];
@@ -540,15 +555,28 @@ public class Selector {
 
                 selectionIsOK = true;
                 for (Node node : grid.getChildren()) {
-                    if( node.getId() != "SelectorPane" && node.getId() != "paneInGrid" ){
-                        if( Utils.PaneIsOverlapping( (Pane)node , SelectorPane) ){ 
+                    if ( "Widget".equals(node.getId()) ) {
 
-                            if( Model.getCurrentMode() == Model.Mode.Add ){
+
+                        int aX = GridPane.getColumnIndex(SelectorPane);
+                        int aY = GridPane.getRowIndex(SelectorPane);
+                        int aW = GridPane.getColumnSpan(SelectorPane);
+                        int aH = GridPane.getRowSpan(SelectorPane);
+                
+                        int bX = GridPane.getColumnIndex(node);
+                        int bY = GridPane.getRowIndex(node);
+                        int bW = GridPane.getColumnSpan(node);
+                        int bH = GridPane.getRowSpan(node);
+
+                        boolean overlap = aX < bX + bW && aX + aW > bX && aY < bY + bH && aY + aH > bY;
+
+                        if (overlap) {
+                            if (Model.getCurrentMode() == Model.Mode.Add) {
                                 selectionIsOK = false;
                             }
-                            if( Model.getCurrentMode() == Model.Mode.Move ){
-                                // verify if the overlapped pane is the widget resized/moved
-                                if( !Utils.PointIsInPane(Selection[0],Selection[1],(Pane)node)){
+                            if (Model.getCurrentMode() == Model.Mode.Move) {
+                                
+                                if (!Utils.PointIsInPane(Selection[0], Selection[1], (Pane)node)) {
                                     selectionIsOK = false;
                                 }
                             }

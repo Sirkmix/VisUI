@@ -10,95 +10,60 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
 
-/* not fonctionnal */
-
-public class DataMenuList {
+public class DataMenuList extends VBox {
     
-    Pane pane;
-
-    HBox hbox;
-
-    VBox vbox;
 
     HBox headerHBox;
     TextField searchBar;
 
     VBox dataMenuVBox;
-    ScrollPane scrollpane;
+    ScrollPane scrollPane;
 
-    private static ArrayList<DefaultDataMenu> dataMenuList = new  ArrayList<DefaultDataMenu>();
+    private ArrayList<DefaultDataMenu> dataMenuList = new  ArrayList<DefaultDataMenu>();
 
     public DataMenuList(){
-
-        pane = new Pane();
-
-        pane.getStylesheets().add(getClass().getResource("DataMenu.css").toExternalForm());
-
-        pane.setUserData(this);
-
-        hbox = new HBox();
-        hbox.setId("DataMenuListBackground");
-        HBox.setHgrow(hbox, Priority.ALWAYS);
-        pane.getChildren().add(hbox);
-
-        vbox = new VBox();
-        vbox.setId("DataMenuListBackground");
-        VBox.setVgrow(vbox, Priority.ALWAYS);
-        vbox.setSpacing(5);
-        hbox.getChildren().add(vbox);
 
         headerHBox = new HBox();
         headerHBox.setMinWidth(300);
         headerHBox.setId("headerHBox");
         searchBar = new TextField();
         searchBar.setPromptText("Search data menu...");
+        searchBar.getStyleClass().add("data-menu-textfield");
         headerHBox.getChildren().add(searchBar);
-        vbox.getChildren().add(headerHBox);
+        getChildren().add(headerHBox);
 
         dataMenuVBox = new VBox();
         dataMenuVBox.setSpacing(4.0);
-        ScrollPane scrollPane = new ScrollPane(dataMenuVBox);
+        scrollPane = new ScrollPane(dataMenuVBox);
         scrollPane.setFitToWidth(true);
-        vbox.getChildren().add(dataMenuVBox);
+        getChildren().add(scrollPane);
 
     }
 
-    public Pane asPane() {
-        return pane ;
-    }
-
-    public void setSize( double w , double h){
-        hbox.setMinWidth(w);
-        hbox.setPrefWidth(w);
-        hbox.setMaxWidth(w);
-
-        vbox.setMinHeight(h);
-        vbox.setPrefHeight(h);
-        vbox.setMaxHeight(h);
-
-        pane.setMinWidth(w);
-        pane.setPrefWidth(w);
-        pane.setMaxWidth(w);
-    }
 
     public void addDataMenu( DefaultDataMenu d ){
         dataMenuList.add(d);
         dataMenuVBox.getChildren().add(d);
     }
 
-    DefaultDataMenu getByUID( String uid ){
-        DefaultDataMenu toReturn = null;
-
-        for( int i = 0 ; i < dataMenuList.size() ; i++){
-
-            if( dataMenuList.get(i).UID.equals(uid) ){
-                return dataMenuList.get(i);
+    DefaultDataMenu getByUID(String uid) {
+        for (DefaultDataMenu dm : dataMenuList) {
+    
+            if (dm.getUID().equals(uid)) {
+                return dm;
             }
-            if( dataMenuList.get(i).type.equals("Group") ){
-                toReturn = ((GroupDataMenu) dataMenuList.get(i)).getByUID(uid);
+    
+            if (dm.getType().equals("Group")) {
+                DefaultDataMenu found = ((GroupDataMenu) dm).getByUID(uid);
+                if (found != null) return found;
             }
         }
-        return toReturn;
+        return null;
+    }
+
+    public void removeDataMenu(DefaultDataMenu d) {
+        dataMenuList.remove(d);
+        dataMenuVBox.getChildren().remove(d);
     }
 
     public void clear(){

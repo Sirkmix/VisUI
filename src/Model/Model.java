@@ -198,7 +198,9 @@ public class Model {
     }
 
     public static void addWidget( Widget w){
+
         w.addToGrid();
+        
         //w.initialize(); maybe useless
         WidgetList.add(w);
 

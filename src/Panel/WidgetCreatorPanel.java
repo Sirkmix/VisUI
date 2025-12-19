@@ -62,6 +62,8 @@ public class WidgetCreatorPanel extends Pane {
     private VBox dataMenuVBox;
 
     @FXML
+    private VBox previewVBox;
+    @FXML
     private HBox buttonHBox;
 
 
@@ -76,6 +78,8 @@ public class WidgetCreatorPanel extends Pane {
     public WidgetCreatorPanel( boolean reset ) {
 
         isNewWidget = reset;
+
+        this.setVisible(true);
 
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("WidgetCreatorPanel.fxml"));
         fxmlLoader.setController(this);
@@ -131,10 +135,18 @@ public class WidgetCreatorPanel extends Pane {
 
         Model.getWidgetToView().setPreviewMode(true);
 
-        int n = mainVBox.getChildren().size();
-        mainVBox.getChildren().add(n - 1, Model.getWidgetToView().asPane());
 
 
+        previewVBox.setFillWidth(false);
+
+        Node widgetNode = Model.getWidgetToView().asPane();
+        VBox.setVgrow(widgetNode, Priority.NEVER);
+        if(widgetNode instanceof Region region){
+            region.setMaxWidth(Region.USE_PREF_SIZE);
+        }
+
+        previewVBox.getChildren().clear(); 
+        previewVBox.getChildren().add(Model.getWidgetToView().asPane());
 
 
         configureWidgetTypeLabel.setText( "Configure");
@@ -148,7 +160,7 @@ public class WidgetCreatorPanel extends Pane {
     }
 
     public void setSize(){
-        System.out.println("si tu me voit, c'est qu'il faut venir résoudre un bug de redimensionnement de la fenetre (quand on config un widget), je suis dans WidgetCreatorPanel ligne 151");
+        //System.out.println("si tu me voit, c'est qu'il faut venir résoudre un bug de redimensionnement de la fenetre (quand on config un widget), je suis dans WidgetCreatorPanel ligne 151");
 
         
         // A CHANGER   !!!!!!!
@@ -200,6 +212,8 @@ public class WidgetCreatorPanel extends Pane {
 
 
     public void setWidgetTypeToConfigure( Class<? extends Widget> type ){
+
+        System.out.println( type );
         if( Model.getWidgetToView().getClass() != type ){
 
             Model.changeWidgetType(type);
@@ -207,8 +221,8 @@ public class WidgetCreatorPanel extends Pane {
             Model.getWidgetToView().setPreviewMode(true);
             Model.getWidgetToView().setWidget(Selector.getSelectionCell());
 
-            int n = mainVBox.getChildren().size();
-            mainVBox.getChildren().set(n - 1, Model.getWidgetToView().asPane());
+            previewVBox.getChildren().clear(); 
+            previewVBox.getChildren().add(Model.getWidgetToView().asPane());
 
             configureWidgetTypeLabel.setText( "Configure " + Model.getWidgetToView().getClass().getSimpleName() );
 

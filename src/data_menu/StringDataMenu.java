@@ -29,7 +29,7 @@ public class StringDataMenu extends DefaultDataMenu{
 
 
         setSpacing(10);
-        setPadding(new Insets(5,10,2,10));
+        
 
         name.setMinWidth(DefaultDataMenu.NAME_WIDTH);
 

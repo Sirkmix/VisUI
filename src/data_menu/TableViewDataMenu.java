@@ -76,6 +76,7 @@ public class TableViewDataMenu<T> extends DefaultDataMenu{
         tableView.setEditable(true);
 
         tableView.setColumnResizePolicy(TableView.UNCONSTRAINED_RESIZE_POLICY); 
+        tableView.getStyleClass().add("data-menu-table-view");
 
         type = "TableView";
 
@@ -88,6 +89,7 @@ public class TableViewDataMenu<T> extends DefaultDataMenu{
         userEntry = new ComboBox<>();
         userEntry.setVisible(false);
         userEntry.setMinWidth(userEntryMinWidth);
+        userEntry.getStyleClass().add("data-menu-combobox");
 
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
@@ -102,6 +104,7 @@ public class TableViewDataMenu<T> extends DefaultDataMenu{
         titledPane = new TitledPane("",vbox);
         titledPane.setExpanded(false);
         titledPane.setGraphic(titledHeader);
+        titledPane.getStyleClass().add("data-menu-titledpane");
         getChildren().add(titledPane);
 
         HBox.setHgrow(titledPane, Priority.ALWAYS);
@@ -113,6 +116,7 @@ public class TableViewDataMenu<T> extends DefaultDataMenu{
 
         // --- add new line
         Button addLine = new Button("Add");
+        addLine.getStyleClass().add("simpleButton");
         
         addLine.setOnAction(e -> {
             try {
@@ -132,8 +136,10 @@ public class TableViewDataMenu<T> extends DefaultDataMenu{
 
         scrollPane.setMaxWidth(Double.MAX_VALUE);
         VBox.setVgrow(scrollPane, Priority.ALWAYS);
+        vbox.setPadding(new Insets(5));
 
-        tableView.setColumnResizePolicy(TableView.UNCONSTRAINED_RESIZE_POLICY);
+        //tableView.setColumnResizePolicy(TableView.UNCONSTRAINED_RESIZE_POLICY);
+        tableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         tableView.setPrefWidth(Region.USE_COMPUTED_SIZE);
         tableView.setMinWidth(Region.USE_PREF_SIZE);
 
@@ -347,7 +353,8 @@ public class TableViewDataMenu<T> extends DefaultDataMenu{
                     private final Button btn = new Button("❌");
     
                     {
-                        btn.setStyle("-fx-background-color: transparent; -fx-text-fill: red; -fx-font-size: 9pt ;");
+                        btn.getStyleClass().add("simpleButton");
+                        btn.setStyle("-fx-text-fill: red;");
                         btn.setOnAction((e) -> {
                             T item = getTableView().getItems().get(getIndex());
                             items.remove(item);
@@ -383,8 +390,10 @@ public class TableViewDataMenu<T> extends DefaultDataMenu{
             private final HBox hbox = new HBox(5, importButton, clearButton);
 
             {
-                importButton.setStyle("-fx-font-size: 14px; -fx-padding: 2 6;");
-                clearButton.setStyle("-fx-font-size: 14px; -fx-padding: 2 6;");
+                //importButton.setStyle("-fx-font-size: 14px; -fx-padding: 2 6;");
+                //clearButton.setStyle("-fx-font-size: 14px; -fx-padding: 2 6;");
+
+                getStyleClass().add("data-menu-table-row-cell");
 
                 hbox.setAlignment(Pos.CENTER);
 
@@ -428,6 +437,9 @@ public class TableViewDataMenu<T> extends DefaultDataMenu{
                 setGraphic(empty ? null : hbox);
             }
         });
+
+        importCol.setMinWidth(120);
+
 
         tableView.getColumns().add(importCol);
 

@@ -58,6 +58,25 @@ SplitPane {
 
 
 
+Button {
+    -fx-background-color: #25272C;
+    -fx-text-fill: #DDDDDD;
+    -fx-padding: 2 10;     
+    -fx-border-width: 1;
+    -fx-border-color: #000000;
+
+    -fx-font-size: 14;
+
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+}
+
+Button:hover {
+    -fx-background-color: #1C1E21;
+    -fx-text-fill: #ffffff;
+}
+
+
 
 .importantButton {
     -fx-background-color: #25272C;
@@ -98,10 +117,14 @@ Label{
 }
 
 
-#paneInGrid{
-    -fx-background-color: #1C1E21;
-    -fx-background-radius: 5%;
-    -fx-border-color: #000000 ;
+.paneInGrid{
+    -fx-background-color: transparent;
+    -fx-border-color: transparent ;
+}
+
+.miniPaneInGrid{
+    -fx-background-color: #525252;
+    -fx-border-color: transparent ;
 }
 
 
@@ -136,6 +159,15 @@ Label{
 .sideBarVBox .contentBox {
     -fx-background-color: #1C1E21;      /* Fond sombre pour le contenu */
     -fx-background-radius: 10px;        /* Coins arrondis pour le contenu */
+}
+
+
+
+
+.MainHBoxGeneralOptionPanel{
+    -fx-background-color: #1C1E21;
+    -fx-border-color: transparent;
+    -fx-background-radius: 10px;
 }
 
 
@@ -220,6 +252,9 @@ ScrollPane > .corner {
 .tab-pane .tab-header-area .tab-header-background {
     -fx-background-color: #25272C;
 }
+.tab-pane .tab-content-area {
+    -fx-background-color: #25272C;
+}
 .tab {
     -fx-pref-width: 250 ;
     -fx-border-width: 0 0 3 0;
@@ -246,9 +281,29 @@ ScrollPane > .corner {
 
 
 
+ .list-view {  
+    -fx-control-inner-background: #25272C; 
+    -fx-border-color: #000000;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.list-cell {
+    -fx-padding: 4px;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+}
+.list-cell:hover {
+    -fx-background-color: #00000022;
+}
+.list-cell:selected {
+    -fx-background-color: #00000056;
+}
+
 
 
  /* DATA MENU */
+
+
 
 .data-menu {
     -fx-background-color: #1e2024;
@@ -257,6 +312,12 @@ ScrollPane > .corner {
     -fx-border-radius: 0 0 0 0;
     -fx-padding: 5;
 }
+
+.child-data-menu{
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+ }
 
 .data-menu-label {
     -fx-background-color: transparent;
@@ -325,13 +386,19 @@ ScrollPane > .corner {
 
 .data-menu-titledpane > .title{
     -fx-background-color: #1e2024;
-    -fx-border-color: #000000;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 1 0;
     -fx-text-fill: white;
+    -fx-padding: 5 5 5 5px;
+    -fx-font-size: 14px;
+}
+.data-menu-titledpane:expanded > .title {
+    -fx-border-color: #000000;     
 }
 
 .data-menu-titledpane > *.content {
     -fx-background-color: #25272C;
-    -fx-border-color: #000000;
+    -fx-border-color: transparent;
     -fx-text-fill: white;
 }
 
@@ -343,20 +410,151 @@ ScrollPane > .corner {
 
 .data-menu-separator:vertical .line {
     -fx-border-color: #18191C;
-    -fx-border-width: 0 0 1 0;
+    -fx-border-width: 0 1 0 0;
 }
 
 
+
+.data-menu-table-view  {
+    -fx-background-color: transparent;
+}
+.data-menu-table-view .placeholder {
+    -fx-background-color: #25272C;
+}
+/* -------- HEADER -------- */
+.data-menu-table-view .column-header-background {
+    -fx-background-color: #1e2024;
+}
+.data-menu-table-view .column-header {
+    -fx-background-color: #1e2024;
+    -fx-border-color: #000000;
+}
+
+.data-menu-table-view .column-header-background .label {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+}
+
+/* -------- CELLULES NORMALES -------- */
+.data-menu-table-view .table-cell {
+    -fx-text-fill: white;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.data-menu-table-view .table-row-cell{
+    -fx-background-color: -fx-table-cell-border-color, #25272C;
+    -fx-border-color: #000000;
+    -fx-table-cell-border-color: #000000;
+    -fx-background-insets: 0, 0 0 1 0;
+    -fx-padding: 0.0em; 
+}
+
+.data-menu-table-view .table-row-cell:odd{
+    -fx-background-color: -fx-table-cell-border-color, #1e2024;
+    -fx-border-color: #000000;
+    -fx-table-cell-border-color: #000000;
+    -fx-background-insets: 0, 0 0 1 0;
+    -fx-padding: 0.0em;   
+}
+
+.data-menu-table-view .filler{
+    -fx-background-color: transparent;
+}
+
+.data-menu-table-view .text-field {
+    -fx-background-color: #25272C;
+    -fx-text-fill: white;
+}
+.data-menu-table-view .text-field:focused {
+    -fx-text-fill: #ff7a4a;
+}
+
+
+.data-menu-table-view .combo-box {
+    -fx-background-color: #25272C;
+    -fx-border-color: #000000;
+}
+.data-menu-table-view .list-cell{
+    -fx-background-color: #25272C;
+    -fx-text-fill: white;
+}
+.data-menu-table-view .list-view{
+    -fx-background-color: #000000;
+}
+.data-menu-table-view .list-cell:hover{
+    -fx-background-color: #1e2024;
+    -fx-text-fill: #ff7a4a;
+}
+
+
+.data-menu-table-view .check-box {
+    -fx-background-color: #25272C;
+    -fx-padding: 4px;
+    -fx-border-color: #000000;
+}
+.data-menu-table-view .check-box .box {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 2;
+    -fx-min-width: 14;
+    -fx-min-height: 14;
+    -fx-max-width: 14;
+    -fx-max-height: 14;
+}
+.data-menu-table-view .check-box:selected .mark {
+    -fx-background-color: white;
+}
+
+
+
  /* ----------------------------------------- */
+
+ /* WIDGET */
+
+ .widgetMainBox{
+    -fx-background-color: linear-gradient(to bottom right, #2a2a2a 0%, #1f1f1f 100%);
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 12, 0, 0, 4);
+    -fx-border-color: rgba(255,255,255,0.1);
+    -fx-border-width: 1;
+    -fx-border-radius: 16;
+ }
+
+
 
 
 /* LINE CHART */
 
 .chart {
-    -fx-background-color: #3e4657;
+    -fx-background-color: transparent;
 }
 .chart-plot-background{
-    -fx-background-color: #424242;
+    -fx-background-color: transparent;
+}
+.axis {
+    -fx-tick-label-fill: #ffffff; 
+    -fx-tick-label-font-size: 12px;
+    -fx-tick-length: 2;
+    -fx-minor-tick-length: 0;
+}
+.chart-vertical-grid-lines {
+    -fx-stroke: transparent;
+}
+.chart-horizontal-grid-lines {
+    -fx-stroke: transparent;
+}
+.axis-tick-mark {
+    -fx-stroke: #8b8b8b;
+    -fx-stroke-width: 1; 
+}
+.axis-minor-tick-mark {
+    -fx-stroke: #8b8b8b;
+}
+
+
+.chart-legend {
+    -fx-background-color: transparent;
+    -fx-padding: 10;
 }
 
  /* ----------------------------------------- */

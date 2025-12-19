@@ -48,18 +48,31 @@ public class ColorDataMenu extends DefaultDataMenu{
 
 
         name.setMinWidth(NAME_WIDTH);
+        name.getStyleClass().add("data-menu-label");
+
 
         redLabel.setText("R");
         greenLabel.setText("G");
         blueLabel.setText("B");
 
+        redLabel.getStyleClass().add("data-menu-label");
+        greenLabel.getStyleClass().add("data-menu-label");
+        blueLabel.getStyleClass().add("data-menu-label");
+
+
         userEntryLabel.setMinWidth(HEX_TEXTFIELD_WIDTH);
+        userEntryLabel.getStyleClass().add("data-menu-label");
 
         setSize(userEntryRed, COLOR_TEXTFIELD_WIDTH);
         setSize(userEntryGreen, COLOR_TEXTFIELD_WIDTH);
         setSize(userEntryBlue, COLOR_TEXTFIELD_WIDTH);
 
+        userEntryRed.getStyleClass().add("data-menu-textfield");
+        userEntryGreen.getStyleClass().add("data-menu-textfield");
+        userEntryBlue.getStyleClass().add("data-menu-textfield");
+
         separator.setOrientation(Orientation.VERTICAL);
+        separator.getStyleClass().add("data-menu-separator");
 
         colorPreviewRectangle.setWidth(COLOR_PREVIEW_SIZE);
         colorPreviewRectangle.setHeight(COLOR_PREVIEW_SIZE);

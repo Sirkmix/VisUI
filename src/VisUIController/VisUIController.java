@@ -218,8 +218,10 @@ public class VisUIController {
                 Node n = stack.getChildren().get(i);
                 if( n.getId() == "WidgetPane"){
                     stack.getChildren().get(i).toFront();
+                    //stack.getChildren().get(i).setVisible(true);
                 }else{
                     stack.getChildren().get(i).toBack();
+                    //stack.getChildren().get(i).setVisible(false);
                 }
             }
 
@@ -228,21 +230,23 @@ public class VisUIController {
         }
 
         if( mode == Model.Mode.Add || mode == Model.Mode.Move || mode == Model.Mode.WidgetOption || mode == Model.Mode.Delete ){
+
             for( int i = 0 ; i < stack.getChildren().size() ; i++ ){
                 Node n = stack.getChildren().get(i);
                 
                 if( n.getId() == "WidgetPane"){
                     stack.getChildren().get(i).toFront();
+                    //stack.getChildren().get(i).setVisible(true);
                 }
                 if( n.getId() == "SelectorPane"){
                     stack.getChildren().get(i).toBack();
+                    //stack.getChildren().get(i).setVisible(false);
                 }
             }
 
             selectorPane.setVisible(true);
             Selector.setSelectorColor(mode);
 
-            Model.resetWidgetToView();
         }
 
 

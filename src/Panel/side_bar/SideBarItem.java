@@ -28,6 +28,8 @@ public class SideBarItem extends VBox {
 
     public static final int VBOX_PADDING = 10;
 
+    public static final int ICON_SIZE = 26;
+
     private SideBar parentSidebar;
 
     private String title;
@@ -56,8 +58,8 @@ public class SideBarItem extends VBox {
         icon = new ImageView();
         try {
             icon.setImage(new Image(new FileInputStream(iconPath)));
-            icon.setFitWidth(24);
-            icon.setFitHeight(24);
+            icon.setFitWidth(ICON_SIZE);
+            icon.setFitHeight(ICON_SIZE);
         } catch (FileNotFoundException e) {
             System.err.println(e.getMessage());
         }
@@ -65,6 +67,7 @@ public class SideBarItem extends VBox {
         // --- Label du texte ---
         label = new Label(title);
         label.setPadding(new Insets(0, 0, 0, 10));
+        label.getStyleClass().add("sideBarItemLabel");
 
         // --- Flèche (réutilise ton image pour l’instant) ---
         arrowIcon = new ImageView(new Image( getClass().getResourceAsStream("/assets/images/up_arrow.png") ));

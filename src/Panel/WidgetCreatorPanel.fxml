@@ -27,6 +27,7 @@
                                     <Insets bottom="10" /> 
                                  </VBox.margin>
                               </Label>
+                              <VBox fx:id="previewVBox"/>
                               <HBox fx:id="buttonHBox" prefHeight="50.0" prefWidth="200.0">
                                  <VBox.margin>
                                     <Insets top="10" />  
@@ -45,14 +46,22 @@
          </children></AnchorPane>
     <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="195.0">
          <children>
-            <ScrollPane fitToHeight="true" fitToWidth="true" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-              <content>
-                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="200.0" prefWidth="200.0">
-                     <children>
-                        <VBox fx:id="dataMenuVBox" prefHeight="200.0" prefWidth="100.0" spacing="3.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
-                     </children>
-                  </AnchorPane>
-              </content>
+            <ScrollPane fx:id="dataMenuScrollPane"
+                        fitToWidth="true"
+                        pannable="true"
+                        AnchorPane.topAnchor="0.0"
+                        AnchorPane.bottomAnchor="0.0"
+                        AnchorPane.leftAnchor="0.0"
+                        AnchorPane.rightAnchor="0.0"
+                        >
+               <content>
+               <VBox fillWidth="true">
+                  <VBox fx:id="dataMenuVBox"
+                        fillWidth="true"
+                        spacing="3" />
+                  <Region VBox.vgrow="ALWAYS"/> 
+               </VBox>
+               </content>
             </ScrollPane>
          </children></AnchorPane>
   </items>

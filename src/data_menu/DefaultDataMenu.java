@@ -16,7 +16,7 @@ public class DefaultDataMenu extends HBox {
 
 
     public static final int INDENT = 10;
-    private static final int MIN_HEIGHT = 35;
+    protected static final int MIN_HEIGHT = 35;
 
 
     protected static final int NAME_WIDTH = 300;
@@ -25,6 +25,8 @@ public class DefaultDataMenu extends HBox {
     public DefaultDataMenu(){
         getStyleClass().add("data-menu");
         setMinHeight(MIN_HEIGHT);
+
+        setPadding(new Insets(5,10,5,10));
 
         setMaxWidth(Double.MAX_VALUE);
         HBox.setHgrow(this, Priority.ALWAYS);

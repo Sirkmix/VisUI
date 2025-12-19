@@ -18,6 +18,7 @@ import data_menu.DataMenuList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.ListView;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.Pane;
@@ -26,10 +27,11 @@ import javafx.scene.layout.Pane;
 public class OptionsPanel extends Pane {
 
     @FXML
-    private Pane root;
+    private AnchorPane optionPanelRoot;
+
 
     @FXML
-    private HBox MainHBox;
+    private HBox MainHBoxGeneralOptionPanel;
 
     @FXML
     private ListView listView;
@@ -53,15 +55,9 @@ public class OptionsPanel extends Pane {
             throw new RuntimeException(exception);
         }
 
-        root.setId("GeneralOptionsPanel");
+        optionPanelRoot.setId("GeneralOptionsPanel");
+        MainHBoxGeneralOptionPanel.getStyleClass().add("MainHBoxGeneralOptionPanel");
 
-        root.widthProperty().addListener((obs, oldVal, newVal) -> {
-            setSize();
-       });
-       
-       root.heightProperty().addListener((obs, oldVal, newVal) -> {
-            setSize();
-       });
 
        // option list group
        listView.getItems().add("General options");
@@ -82,27 +78,26 @@ public class OptionsPanel extends Pane {
         DataMenuHBox.getChildren().clear();
 
         dataMenuList = new DataMenuList();
-        dataMenuList.setSize(DataMenuHBox.getWidth(),DataMenuHBox.getHeight());
-        DataMenuHBox.getChildren().add( dataMenuList.asPane() );
+        DataMenuHBox.getChildren().add( dataMenuList );
 
 
-        root.widthProperty().addListener((obs, oldVal, newVal) -> {
+        optionPanelRoot.widthProperty().addListener((obs, oldVal, newVal) -> {
             setSize();
        });
        
-       root.heightProperty().addListener((obs, oldVal, newVal) -> {
+       optionPanelRoot.heightProperty().addListener((obs, oldVal, newVal) -> {
             setSize();
        });
 
     }
 
-    public Pane asPane() {
-        return root;
+    public AnchorPane asPane() {
+        return optionPanelRoot;
     }
 
     public void setSize(){
-        MainHBox.setPrefWidth( root.getWidth());
-        MainHBox.setPrefHeight( root.getHeight() );
+        MainHBoxGeneralOptionPanel.setPrefWidth( optionPanelRoot.getWidth());
+        MainHBoxGeneralOptionPanel.setPrefHeight( optionPanelRoot.getHeight() );
     }
 
     private void setToOption(String option){
